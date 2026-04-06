@@ -1,0 +1,26 @@
+# RELATÓRIO DE INTELIGÊNCIA FINANCEIRA: PETR4 (MARÇO 2026) - ELITE V2
+
+## 1. ANÁLISE MACRO E GEOPOLÍTICA (O CENÁRIO GLOBAL)
+- PETRÓLEO BRENT: Estabilizado em US$ 85-92. Tensões no Estreito de Ormuz elevam o prêmio de risco.
+- POLÍTICA MONETÁRIA: O FED sinaliza manutenção de juros altos, o que fortalece o DXY e pressiona commodities em dólar.
+- CHINA: Recuperação industrial pós-estímulos de Pequim aumenta a demanda por derivados de petróleo, favorecendo as exportações da Petrobras.
+
+## 2. FUNDAMENTOS E MÉTRICAS DE VALUATION
+- PRODUÇÃO PRÉ-SAL: Recorde de extração em Tupi e Búzios. Custo de extração (Lifting Cost) mantido abaixo de US$ 35/barril, garantindo margens saudáveis mesmo em quedas de preço.
+- DIVIDENDOS (DY): Yield projetado de 14% para 2026. A Petrobras continua sendo a "vaca leiteira" da B3, atraindo fluxo de fundos de pensão globais.
+- ENDIVIDAMENTO: Alavancagem (Dívida Líquida/EBITDA) em 0.8x, nível extremamente seguro e abaixo da média histórica do setor.
+
+## 3. ANÁLISE TÉCNICA E ORDER FLOW (VISÃO DE TRADER)
+- ZONAS DE LIQUIDEZ: Forte suporte institucional em R$ 32,50 (Order Block de Janeiro). Resistência psicológica e técnica em R$ 38,00.
+- VOLUME PROFILE: O POC (Point of Control) do mês está em R$ 34,20. Negociações abaixo deste nível indicam acumulação.
+- INDICADORES: RSI em 55 (neutro). MACD cruzando para cima no gráfico semanal, sugerindo continuação da tendência de alta de longo prazo.
+
+## 4. RISCOS SISTÊMICOS E "BLACK SWANS"
+- INTERVENÇÃO POLÍTICA: Risco persistente de mudança na política de preços (PPI vs Preço Interno). Qualquer ruído de Brasília causa volatilidade imediata de 5-8%.
+- TRANSIÇÃO ENERGÉTICA: Pressão ESG para desinvestimento em refino e aumento em renováveis pode reduzir o ROIC (Retorno sobre Capital Investido) no longo prazo.
+
+## 5. ESTRATÉGIA TGR-01 (CONCLUSAO)
+- COMPRA: Acumulação estratégica na zona de R$ 33,00 - R$ 34,50.
+- STOP LOSS: Abaixo de R$ 31,80 (Invalidação da estrutura de alta).
+- TARGET: R$ 40,00 (Extensão de Fibonacci de 1.618).
+- NOTA: "Siga o fluxo do petróleo, mas proteja o lucro contra os ruídos de Brasília."

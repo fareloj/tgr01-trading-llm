@@ -1,0 +1,8 @@
+# Dependências para desenvolvimento, testes e TestClient (FastAPI).
+# Instalação: pip install -r requirements-dev.txt
+# (use após requirements.txt ou requirements.runtime.txt conforme seu fluxo)
+
+-r requirements.runtime.txt
+
+httpx>=0.27.0
+pytest>=8.0.0

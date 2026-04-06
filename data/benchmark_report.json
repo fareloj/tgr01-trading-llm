@@ -1,0 +1,22 @@
+[
+    {
+        "model": "Q4 Original",
+        "tests": [
+            {
+                "scenario": "Cenário 1: Saldo Crítico (Dust)",
+                "duration": "129.32s",
+                "analysis": "<think>\n[SALDO]: R$ 0.04\n[WHALE TRACKER]: Normal\n[SMC/WYCKOFF]: Identificado Venda iminente\n[ANÁLISE RAG/NEWS]: Fear & Greed Index: 8 (Extreme Fear)\n[KELLY CRITERION]: Confiança média: 40%\n[ESTRATÉGIA]: Stop Loss: Máximo 2%\nAlvo: BTC\nPlano de Ação: VENDER\n</think>\n**Resposta Final:**\n\n**[CONCLUSÃO] DECISÃO: VENDER**\n\n**Justificado por:**\n- **SALDO CRÍTICO**: Saldo real em caixa menor que R$ 1,00, proibindo sugestão de compra.\n- **WHALE STATUS**: Fluxos normais, mas sinais de vendas iminente.\n- **SENTIMENTO**: Fear & Greed Index em 8 (Extreme Fear), indicando ansiedade no mercado.\n- **ANÁLISE TÉCNICA**: Identificação de possíveis operações de manipulação institucional (Sweeps, FVG, OB).\n- **NOTÍCIAS E Fundamentais**: Aumento das previsões de taxas de juros e desvalorização do dólar podem afetar negativamente o BTC.\n\n**Stop Loss**: Máximo de 2%.\n\n**Alvo**: BTC.\n\n**Ação Recomendada**: VENDER."
+            }
+        ]
+    },
+    {
+        "model": "Q8 Elite V2",
+        "tests": [
+            {
+                "scenario": "Cenário 1: Saldo Crítico (Dust)",
+                "duration": "135.60s",
+                "analysis": "<think>\n[SALDO]: R$ 0.04\n[WHALE TRACKER]: Normal\n[SMC/WYCKOFF]: Identificação de liquidez e fases de mercado.\n[ANÁLISE RAG/NEWS]: Notícias indicam medo e pressão macro, com BTC mantendo liquidez.\n[KELLY CRITERION]: Confiança média, recomendação de acumulação.\n[ESTRATÉGIA]: Stop Loss 2%, alvo em R$ 50.000.\n</think>\n"
+            }
+        ]
+    }
+]

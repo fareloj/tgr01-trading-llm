@@ -1,0 +1,2341 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TGR-01 ELITE V19</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lightweight-charts@4.2.0/dist/lightweight-charts.standalone.production.js"></script>
+    <!-- Canvas de fundo animado -->
+    <canvas id="bg-canvas" style="position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:0;opacity:0.35;"></canvas>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dim: rgba(59, 130, 246, 0.12);
+            --primary-glow: 0 0 24px rgba(59, 130, 246, 0.4);
+            --accent: #8b5cf6;
+            --accent-dim: rgba(139, 92, 246, 0.12);
+            --success: #10b981;
+            --success-dim: rgba(16, 185, 129, 0.12);
+            --success-glow: 0 0 24px rgba(16, 185, 129, 0.4);
+            --danger: #ef4444;
+            --danger-dim: rgba(239, 68, 68, 0.12);
+            --danger-glow: 0 0 24px rgba(239, 68, 68, 0.4);
+            --warning: #f59e0b;
+            --secondary: #64748b;
+
+            --bg: #060910;
+            --bg-2: #0a0f1a;
+            --card-bg: rgba(15, 20, 35, 0.85);
+            --card-bg-solid: #0f1423;
+            --card-bg-2: rgba(20, 28, 48, 0.9);
+            --input-bg: #080d18;
+            --text: #8899b4;
+            --text-bold: #e8f0ff;
+            --text-muted: #3d5070;
+            --border: rgba(40, 65, 100, 0.6);
+            --border-bright: rgba(59, 130, 246, 0.35);
+
+            --shadow-sm: 0 2px 12px rgba(0,0,0,0.5);
+            --shadow: 0 6px 28px rgba(0,0,0,0.6);
+            --shadow-lg: 0 12px 48px rgba(0,0,0,0.7);
+            --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+
+            --sidebar-w: 380px;
+            --radius: 14px;
+            --radius-sm: 9px;
+            --radius-lg: 18px;
+
+            /* Noise texture via SVG */
+            --noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        }
+
+        body.light-mode {
+            --bg: #eef2f8;
+            --bg-2: #e4eaf4;
+            --card-bg: rgba(255,255,255,0.9);
+            --card-bg-solid: #ffffff;
+            --card-bg-2: rgba(245,248,255,0.95);
+            --input-bg: #f0f4fc;
+            --text: #4a5d7a;
+            --text-bold: #0d1b2e;
+            --text-muted: #8fa3c0;
+            --border: rgba(180,200,230,0.7);
+            --border-bright: rgba(59,130,246,0.3);
+            --shadow: 0 4px 20px rgba(0,0,0,0.07);
+            --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+            --primary-glow: 0 0 16px rgba(59,130,246,0.2);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 0.4s, color 0.4s;
+            position: relative;
+        }
+
+        /* Fundo com gradiente radial animado */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 10%, rgba(59,130,246,0.07) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 90%, rgba(139,92,246,0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 40% at 50% 50%, rgba(16,185,129,0.03) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+            animation: bgShift 18s ease-in-out infinite alternate;
+        }
+
+        @keyframes bgShift {
+            0%   { opacity: 1; }
+            50%  { opacity: 0.6; }
+            100% { opacity: 1; }
+        }
+
+        /* ─── SCROLLBAR ─── */
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+        /* ─── SIDEBAR ─── */
+        #sidebar {
+            width: var(--sidebar-w);
+            min-width: var(--sidebar-w);
+            background: var(--card-bg);
+            backdrop-filter: blur(20px) saturate(1.4);
+            -webkit-backdrop-filter: blur(20px) saturate(1.4);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            z-index: 10;
+            height: 100%;
+            position: relative;
+        }
+
+        /* Linha lateral brilhante animada */
+        #sidebar::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom,
+                transparent 0%,
+                var(--primary) 25%,
+                var(--accent) 60%,
+                var(--success) 85%,
+                transparent 100%);
+            opacity: 0.5;
+            animation: sidebarLine 4s ease-in-out infinite alternate;
+        }
+
+        @keyframes sidebarLine {
+            0%   { opacity: 0.3; transform: scaleY(0.8); }
+            100% { opacity: 0.7; transform: scaleY(1); }
+        }
+
+        .think-header {
+            padding: 18px 20px 16px;
+            border-bottom: 1px solid var(--border);
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .sidebar-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: var(--primary-glow), inset 0 1px 0 rgba(255,255,255,0.15);
+            animation: iconPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes iconPulse {
+            0%, 100% { box-shadow: var(--primary-glow), inset 0 1px 0 rgba(255,255,255,0.15); }
+            50% { box-shadow: 0 0 32px rgba(59,130,246,0.6), 0 0 60px rgba(139,92,246,0.2), inset 0 1px 0 rgba(255,255,255,0.2); }
+        }
+
+        .brand-text {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-bold);
+            letter-spacing: 0.5px;
+        }
+
+        .brand-sub {
+            font-size: 0.62rem;
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .model-selector {
+            width: 100%;
+            padding: 10px 36px 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            outline: none;
+            transition: var(--transition);
+            font-size: 0.82rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            background: var(--input-bg);
+            color: var(--text-bold);
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%233b82f6' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+        }
+        .model-selector:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-dim), var(--primary-glow);
+        }
+
+        .elite-select { border-color: var(--primary) !important; }
+
+        #think-display {
+            flex-grow: 1;
+            padding: 14px;
+            overflow-y: auto;
+            background: var(--bg-2);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            scroll-behavior: smooth;
+        }
+
+        .think-empty {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            gap: 14px;
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .think-empty-icon {
+            font-size: 2.4rem;
+            opacity: 0.3;
+            animation: floatIcon 3s ease-in-out infinite;
+        }
+
+        @keyframes floatIcon {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        /* Think card com glassmorphism */
+        .think-card {
+            padding: 14px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--primary);
+            border-radius: var(--radius-sm);
+            box-shadow: var(--shadow-sm);
+            animation: fadeSlideIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Brilho interno no think card */
+        .think-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(59,130,246,0.4), transparent);
+        }
+
+        @keyframes fadeSlideIn {
+            from { opacity: 0; transform: translateY(12px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .think-title {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .think-time {
+            color: var(--text-muted);
+            font-weight: 500;
+            font-size: 0.65rem;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .think-content {
+            font-size: 0.82rem;
+            line-height: 1.7;
+            color: var(--text);
+            font-style: italic;
+            white-space: pre-wrap;
+        }
+
+        .think-decision {
+            margin-top: 10px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 5px 12px;
+            border-radius: 20px;
+            position: relative;
+        }
+
+        .think-decision.buy {
+            background: var(--success-dim);
+            color: var(--success);
+            box-shadow: 0 0 12px rgba(16,185,129,0.2);
+            border: 1px solid rgba(16,185,129,0.2);
+        }
+        .think-decision.sell {
+            background: var(--danger-dim);
+            color: var(--danger);
+            box-shadow: 0 0 12px rgba(239,68,68,0.2);
+            border: 1px solid rgba(239,68,68,0.2);
+        }
+        .think-decision.hold {
+            background: rgba(245,158,11,0.1);
+            color: var(--warning);
+            box-shadow: 0 0 12px rgba(245,158,11,0.15);
+            border: 1px solid rgba(245,158,11,0.2);
+        }
+
+        .guidance-area {
+            padding: 14px 16px;
+            border-top: 1px solid var(--border);
+            background: transparent;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .guidance-label {
+            font-size: 0.67rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+        }
+
+        #guidance-input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--input-bg);
+            color: var(--text-bold);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            resize: none;
+            outline: none;
+            transition: var(--transition);
+            line-height: 1.5;
+        }
+        #guidance-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-dim), var(--primary-glow);
+        }
+        #guidance-input::placeholder { color: var(--text-muted); }
+
+        .btn-guidance {
+            width: 100%;
+            padding: 12px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Space Grotesk', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 16px rgba(59,130,246,0.3);
+        }
+        .btn-guidance::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+            transition: left 0.5s;
+        }
+        .btn-guidance:hover::before { left: 100%; }
+        .btn-guidance:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(59,130,246,0.45); }
+        .btn-guidance:active { transform: translateY(0); }
+
+        /* ─── MAIN CONTENT ─── */
+        #main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 16px 18px;
+            gap: 14px;
+            overflow-y: auto;
+            background: transparent;
+            height: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ─── THEME TOGGLE ─── */
+        .theme-toggle {
+            position: fixed;
+            top: 14px;
+            right: 18px;
+            z-index: 1000;
+            padding: 0;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+        .theme-toggle:hover {
+            border-color: var(--primary);
+            box-shadow: var(--primary-glow);
+            transform: rotate(25deg) scale(1.1);
+        }
+
+        /* ─── SYSTEM MONITOR ─── */
+        .system-monitor {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .monitor-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            padding: 10px 14px;
+            flex: 1;
+            min-width: 120px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .monitor-item::before {
+            content: '';
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .monitor-item:hover::before { opacity: 1; }
+        .monitor-item:hover { border-color: var(--border-bright); }
+
+        .monitor-icon { font-size: 1rem; opacity: 0.8; }
+
+        .monitor-info {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            flex: 1;
+        }
+
+        .monitor-label {
+            font-size: 0.58rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        .monitor-val {
+            font-size: 0.85rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--primary);
+            transition: color 0.3s;
+        }
+
+        .monitor-bar {
+            height: 3px;
+            background: rgba(40,65,100,0.5);
+            border-radius: 3px;
+            margin-top: 4px;
+            overflow: hidden;
+        }
+
+        .monitor-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 3px;
+            transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            width: 0%;
+            position: relative;
+        }
+
+        /* Brilho animado na barra */
+        .monitor-bar-fill::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 20px; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5));
+            animation: barShine 2s ease-in-out infinite;
+        }
+
+        @keyframes barShine {
+            0% { opacity: 0; transform: translateX(-20px); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateX(0); }
+        }
+
+        /* ─── LOGS ─── */
+        #system-logs {
+            background: #030609;
+            color: #6b8aad;
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            height: 85px;
+            overflow-y: auto;
+            font-family: 'JetBrains Mono', 'Consolas', monospace;
+            font-size: 0.74rem;
+            border: 1px solid var(--border);
+            line-height: 1.65;
+            position: relative;
+        }
+
+        /* Linha de scan no terminal */
+        #system-logs::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(59,130,246,0.4), transparent);
+            animation: scanLine 3s linear infinite;
+        }
+
+        @keyframes scanLine {
+            0% { top: 0; opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .log-entry { padding: 1px 0; }
+        .log-time { color: var(--primary); font-weight: 700; }
+        .log-sep { color: var(--text-muted); margin: 0 5px; }
+        .log-error { color: var(--danger) !important; }
+        .log-success { color: var(--success) !important; }
+        .log-warn { color: var(--warning) !important; }
+
+        /* ─── DASHBOARD HEADER ─── */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .dashboard-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dashboard-title h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-bold);
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, var(--text-bold), var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .live-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: var(--danger);
+            font-weight: 700;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            background: var(--danger-dim);
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(239,68,68,0.3);
+            box-shadow: 0 0 12px rgba(239,68,68,0.15);
+        }
+
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--danger);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(239,68,68,0.8); }
+            70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(239,68,68,0); }
+            100% { transform: scale(0.9); box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+        }
+
+        .header-controls { display: flex; gap: 8px; align-items: center; }
+
+        /* ─── BUTTONS ─── */
+        button {
+            padding: 10px 18px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-weight: 600;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            letter-spacing: 0.2px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Ripple effect */
+        button .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: scale(0);
+            animation: ripple 0.5s linear;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to { transform: scale(4); opacity: 0; }
+        }
+
+        button:hover { filter: brightness(1.15); transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+        button:active { transform: translateY(0); filter: brightness(0.92); }
+        button:disabled { background: var(--border); color: var(--text-muted); cursor: not-allowed; transform: none; box-shadow: none; filter: none; }
+
+        #start-btn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            font-weight: 700;
+            padding: 10px 22px;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 16px rgba(59,130,246,0.3);
+        }
+
+        /* ─── STATS CARDS ─── */
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px) saturate(1.3);
+            -webkit-backdrop-filter: blur(16px) saturate(1.3);
+            padding: 18px 20px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Linha de destaque superior */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* Spotlight radial no hover */
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(
+                circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+                rgba(59,130,246,0.08),
+                transparent 70%
+            );
+            opacity: 0;
+            transition: opacity 0.4s;
+            pointer-events: none;
+        }
+
+        .card:hover::before { opacity: 1; }
+        .card:hover::after { opacity: 1; }
+        .card:hover {
+            border-color: var(--border-bright);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow), 0 0 0 1px rgba(59,130,246,0.1);
+        }
+
+        .card.profit-positive {
+            border-color: rgba(16,185,129,0.35);
+            box-shadow: var(--success-glow);
+        }
+        .card.profit-positive::before { background: var(--success); opacity: 1; }
+
+        .card.profit-negative {
+            border-color: rgba(239,68,68,0.35);
+            box-shadow: var(--danger-glow);
+        }
+        .card.profit-negative::before { background: var(--danger); opacity: 1; }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+
+        .card h3 {
+            font-size: 0.67rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .card-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            background: var(--primary-dim);
+            border: 1px solid rgba(59,130,246,0.15);
+        }
+
+        .card .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-bold);
+            letter-spacing: -0.5px;
+            font-family: 'JetBrains Mono', monospace;
+            line-height: 1.2;
+            transition: color 0.3s;
+        }
+
+        .card-sub {
+            font-size: 0.67rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        /* ─── CONFIG PANEL ─── */
+        .config-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            display: flex;
+            gap: 20px;
+            align-items: flex-end;
+        }
+
+        .config-field {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .config-label {
+            font-size: 0.63rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .config-input {
+            padding: 11px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-weight: 700;
+            font-size: 1.1rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-bold);
+            background: var(--input-bg);
+            outline: none;
+            transition: var(--transition);
+            width: 100%;
+        }
+        .config-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-dim), var(--primary-glow);
+        }
+
+        /* ─── AI CONFIG PANEL ─── */
+        .ai-config-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 13px 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Linha de brilho no painel AI */
+        .ai-config-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--primary), var(--accent), transparent);
+            opacity: 0.5;
+        }
+
+        .ai-config-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .ai-badge-dot {
+            width: 9px;
+            height: 9px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: pulse-blue 2s infinite;
+        }
+
+        @keyframes pulse-blue {
+            0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.7); }
+            70% { box-shadow: 0 0 0 7px rgba(59,130,246,0); }
+            100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
+        }
+
+        .ai-badge-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .ai-config-divider {
+            width: 1px;
+            height: 30px;
+            background: var(--border);
+            flex-shrink: 0;
+        }
+
+        .ai-config-field { display: flex; flex-direction: column; gap: 4px; }
+
+        .ai-config-label {
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .ai-config-input {
+            padding: 7px 10px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.88rem;
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            color: var(--text-bold);
+            background: var(--input-bg);
+            outline: none;
+            transition: var(--transition);
+            width: 90px;
+        }
+        .ai-config-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px var(--primary-dim);
+        }
+
+        /* ─── CHART ─── */
+        .chart-container {
+            background: #040710;
+            padding: 0;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            width: 100%;
+            height: clamp(380px, 50vh, 760px);
+            box-shadow: var(--shadow);
+            position: relative;
+            display: flex;
+            align-items: stretch;
+            overflow: hidden;
+            box-sizing: border-box;
+        }
+
+        /* Glow nas bordas do gráfico */
+        .chart-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: var(--radius);
+            box-shadow: inset 0 0 40px rgba(59,130,246,0.04);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .chart-options-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            z-index: 10;
+            padding: 6px 14px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: rgba(6, 9, 16, 0.88);
+            border: 1px solid var(--border-bright);
+            backdrop-filter: blur(10px);
+            letter-spacing: 0.5px;
+            color: var(--text);
+        }
+
+        #tv-chart {
+            width: 100%;
+            height: 100%;
+            display: block;
+            flex: 1 1 auto;
+            min-height: 0;
+        }
+
+        /* ─── OPTIONS DRAWER ─── */
+        #options-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+            display: none;
+            z-index: 9998;
+        }
+
+        #options-drawer {
+            position: fixed;
+            top: 0; right: 0;
+            height: 100vh;
+            width: min(340px, 92vw);
+            background: var(--card-bg);
+            backdrop-filter: blur(24px) saturate(1.5);
+            -webkit-backdrop-filter: blur(24px) saturate(1.5);
+            border-left: 1px solid var(--border);
+            box-shadow: -16px 0 48px rgba(0,0,0,0.6);
+            transform: translateX(110%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #options-drawer.open { transform: translateX(0); }
+
+        .drawer-header {
+            padding: 18px 18px 14px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .drawer-title {
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-bold);
+            font-size: 0.82rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .drawer-title::before {
+            content: '';
+            width: 3px;
+            height: 14px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .drawer-close {
+            padding: 6px 10px;
+            font-size: 0.75rem;
+            background: var(--card-bg-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .drawer-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+        }
+
+        .drawer-section-label {
+            font-size: 0.6rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            padding: 8px 0 4px;
+            border-top: 1px solid var(--border);
+            margin-top: 4px;
+        }
+
+        .drawer-section-label:first-child { border-top: none; margin-top: 0; padding-top: 0; }
+
+        .drawer-btn {
+            padding: 11px 14px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            background: var(--card-bg-2);
+            border: 1px solid var(--border);
+            color: var(--text-bold);
+            border-radius: var(--radius-sm);
+            text-align: left;
+            justify-content: flex-start;
+            transition: var(--transition);
+        }
+        .drawer-btn:hover {
+            border-color: var(--primary);
+            background: var(--primary-dim);
+            color: var(--primary);
+            transform: translateX(3px);
+        }
+
+        .range-btns { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+
+        .range-btn {
+            padding: 8px 6px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: var(--card-bg-2);
+            border: 1px solid var(--border);
+            color: var(--text);
+            border-radius: var(--radius-sm);
+        }
+        .range-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-dim); }
+        .range-btn.active { border-color: var(--primary); color: var(--primary); background: var(--primary-dim); }
+
+        #auto-exec-btn {
+            background: var(--card-bg-2);
+            border: 1px solid var(--border);
+            color: var(--text-bold);
+            font-weight: 700;
+            font-size: 0.82rem;
+            padding: 11px 14px;
+            justify-content: flex-start;
+            border-radius: var(--radius-sm);
+        }
+        #auto-exec-btn:hover { border-color: var(--success); color: var(--success); background: var(--success-dim); }
+        #auto-exec-btn.active { border-color: var(--success); color: var(--success); background: var(--success-dim); box-shadow: 0 0 12px rgba(16,185,129,0.2); }
+
+        /* ─── BOTTOM GRID ─── */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 12px;
+            height: 270px;
+        }
+
+        .scroll-panel {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 16px 18px;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            overflow-y: auto;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .scroll-panel:hover { border-color: var(--border-bright); }
+
+        .scroll-panel h4 {
+            margin: 0 0 12px 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-bold);
+            font-weight: 700;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .scroll-panel h4::before {
+            content: '';
+            width: 3px;
+            height: 12px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        .decision-item {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: var(--transition);
+            border-radius: var(--radius-sm);
+        }
+        .decision-item:hover { background: var(--card-bg-2); transform: translateX(2px); }
+        .decision-item:last-child { border-bottom: none; }
+
+        .decision-tag {
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.67rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            width: fit-content;
+        }
+
+        .tag-buy { background: var(--success-dim); color: var(--success); border: 1px solid rgba(16,185,129,0.2); }
+        .tag-sell { background: var(--danger-dim); color: var(--danger); border: 1px solid rgba(239,68,68,0.2); }
+        .tag-hold { background: rgba(245,158,11,0.1); color: var(--warning); border: 1px solid rgba(245,158,11,0.2); }
+
+        .asset-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+        .asset-item:hover { background: var(--card-bg-2); transform: translateX(2px); }
+        .asset-item:last-child { border-bottom: none; }
+
+        .asset-ticker { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
+
+        .asset-qty {
+            color: var(--text);
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.78rem;
+        }
+
+        /* ─── TYPING ANIMATION ─── */
+        .typing { display: flex; align-items: center; gap: 4px; padding: 8px 12px; }
+
+        .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: bounce 1.4s infinite ease-in-out both;
+        }
+        .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dot:nth-child(2) { animation-delay: -0.16s; }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: scale(0); opacity: 0.3; }
+            40% { transform: scale(1); opacity: 1; }
+        }
+
+        /* ─── PORTFOLIO EMPTY ─── */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            gap: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* ─── ANIMAÇÕES DE ENTRADA STAGGERED ─── */
+        .stagger-1 { animation: fadeUp 0.5s 0.05s both cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .stagger-2 { animation: fadeUp 0.5s 0.12s both cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .stagger-3 { animation: fadeUp 0.5s 0.19s both cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .stagger-4 { animation: fadeUp 0.5s 0.26s both cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .stagger-5 { animation: fadeUp 0.5s 0.33s both cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .stagger-6 { animation: fadeUp 0.5s 0.40s both cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .stagger-7 { animation: fadeUp 0.5s 0.47s both cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .stagger-8 { animation: fadeUp 0.5s 0.54s both cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px) scale(0.97); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* ─── TOOLTIP ─── */
+        [data-tooltip] { position: relative; }
+        [data-tooltip]::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: calc(100% + 8px);
+            left: 50%;
+            transform: translateX(-50%) scale(0.9);
+            background: rgba(15,20,35,0.95);
+            backdrop-filter: blur(8px);
+            color: var(--text-bold);
+            font-size: 0.7rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s, transform 0.2s;
+            z-index: 100;
+        }
+        [data-tooltip]:hover::after {
+            opacity: 1;
+            transform: translateX(-50%) scale(1);
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" id="theme-btn" onclick="toggleTheme()">🌙</button>
+
+    <!-- ─── SIDEBAR ─── -->
+    <div id="sidebar">
+        <div class="think-header">
+            <div class="sidebar-brand">
+                <div class="brand-icon">🧠</div>
+                <div>
+                    <div class="brand-text">TGR-01 ELITE</div>
+                    <div class="brand-sub">Raciocínio da IA</div>
+                </div>
+            </div>
+            <select id="model-select" class="model-selector">
+                <option value="">Carregando modelos...</option>
+            </select>
+        </div>
+
+        <div id="think-display">
+            <div class="think-empty">
+                <div class="think-empty-icon">🤖</div>
+                <div>Aguardando início da simulação para exibir o raciocínio da IA...</div>
+            </div>
+        </div>
+
+        <div class="guidance-area">
+            <div class="guidance-label">💬 Instruções para a IA</div>
+            <textarea id="guidance-input" rows="3" placeholder="Ex: 'Seja mais cauteloso com o Bitcoin' ou 'Aumente as apostas na Petrobras'"></textarea>
+            <button onclick="sendGuidance()" class="btn-guidance">⚡ Enviar Instrução</button>
+        </div>
+    </div>
+
+    <!-- ─── MAIN CONTENT ─── -->
+    <div id="main-content">
+        <!-- Script IPC Antecipado -->
+        <script>
+            const { ipcRenderer } = require('electron');
+
+            let isSimulating = false;
+            let simInterval = null;
+            let chartData = [];
+            let candleSeries = null;
+            let volumeSeries = null;
+            let chart = null;
+            let modelsLoaded = false;
+            let stepSent = false;
+            let isWaitingForResponse = false;
+            let chartRangeDays = 30;
+
+            function addLog(msg) {
+                const logs = document.getElementById('system-logs');
+                if (!logs) return;
+                const time = new Date().toLocaleTimeString();
+                const msgStr = String(msg);
+                let cls = '';
+                if (/erro|error|falhou|failed|exception/i.test(msgStr)) cls = 'log-error';
+                else if (/detectada|carregado|autorizado|sucesso|ok|iniciando/i.test(msgStr)) cls = 'log-success';
+                else if (/pausada|ocupado|aguardando|warn/i.test(msgStr)) cls = 'log-warn';
+                logs.innerHTML += `<div class="log-entry ${cls}"><span class="log-time">[${time}]</span><span class="log-sep">›</span> ${msgStr}</div>`;
+                logs.scrollTop = logs.scrollHeight;
+            }
+
+            function updateMonitorBar(id, value) {
+                const fill = document.getElementById(id);
+                if (!fill) return;
+                fill.style.width = Math.min(100, value) + '%';
+                // Cor dinâmica: verde → amarelo → vermelho
+                if (value > 85) {
+                    fill.style.background = 'linear-gradient(90deg, #ef4444, #dc2626)';
+                } else if (value > 65) {
+                    fill.style.background = 'linear-gradient(90deg, #f59e0b, #d97706)';
+                } else {
+                    fill.style.background = 'linear-gradient(90deg, var(--primary), var(--accent))';
+                }
+            }
+
+            window.onload = () => {
+                console.log("Interface carregada. Iniciando polling de modelos...");
+                addLog("Buscando modelos disponíveis...");
+
+                const modelInterval = setInterval(() => {
+                    const select = document.getElementById('model-select');
+                    if (select && select.options.length > 0 && select.value !== "") {
+                        clearInterval(modelInterval);
+                        console.log("Modelos carregados e selecionados.");
+                    } else {
+                        console.log("Solicitando lista de modelos ao Python...");
+                        ipcRenderer.send('send-to-python', { cmd: 'list_models' });
+                    }
+                }, 2000);
+
+                setTimeout(() => clearInterval(modelInterval), 20000);
+
+                try {
+                    if (typeof resetUI === 'function') resetUI();
+                } catch (e) { console.error("Erro no resetUI inicial:", e); }
+
+                setTimeout(() => {
+                    try {
+                        const tickerEl = document.getElementById('sim-ticker');
+                        const timeframeEl = document.getElementById('input-timeframe');
+                        if (tickerEl && timeframeEl) {
+                            chartRangeDays = parseInt(timeframeEl.value || 30);
+                            ipcRenderer.send('send-to-python', { cmd: 'history', ticker: tickerEl.value, timeframe: chartRangeDays });
+                        }
+                    } catch (e) {}
+                }, 500);
+
+                const fetchLivePrice = () => {
+                    const ticker = document.getElementById('sim-ticker');
+                    if (ticker) ipcRenderer.send('send-to-python', { cmd: 'get_price', ticker: ticker.value });
+                };
+                setTimeout(fetchLivePrice, 1500);
+                setInterval(fetchLivePrice, 30000);
+
+                const CHART_REFRESH_MS = 15000;
+                const refreshMainChartHistory = () => {
+                    try {
+                        const tickerEl = document.getElementById('sim-ticker');
+                        if (!tickerEl || !tickerEl.value) return;
+                        ipcRenderer.send('send-to-python', {
+                            cmd: 'history',
+                            ticker: tickerEl.value,
+                            timeframe: chartRangeDays,
+                        });
+                    } catch (e) {
+                        console.warn('refreshMainChartHistory:', e);
+                    }
+                };
+                setTimeout(refreshMainChartHistory, CHART_REFRESH_MS);
+                setInterval(refreshMainChartHistory, CHART_REFRESH_MS);
+            };
+
+            ipcRenderer.on('python-response', (event, data) => {
+                if (!data) return;
+
+                if (data.type === 'system_stats') {
+                    const cpuVal = document.getElementById('cpu-val');
+                    const gpuVal = document.getElementById('gpu-val');
+                    const vramVal = document.getElementById('vram-val');
+                    const ramVal = document.getElementById('ram-val');
+
+                    if (cpuVal) cpuVal.innerText = data.cpu.toFixed(1) + '%';
+                    if (gpuVal) gpuVal.innerText = data.gpu.toFixed(1) + '%';
+                    if (vramVal) vramVal.innerText = data.vram.toFixed(1) + '%';
+                    if (ramVal && data.ram) ramVal.innerText = data.ram.toFixed(1) + '%';
+
+                    updateMonitorBar('cpu-bar', data.cpu);
+                    updateMonitorBar('gpu-bar', data.gpu);
+                    updateMonitorBar('vram-bar', data.vram);
+                    if (data.ram) updateMonitorBar('ram-bar', data.ram);
+
+                    if (data.vram > 90 && vramVal) {
+                        vramVal.style.color = '#ef4444';
+                    } else if (vramVal) {
+                        vramVal.style.color = 'var(--primary)';
+                    }
+                    return;
+                }
+
+                console.log("Mensagem IPC recebida:", data.type || "unknown", data);
+
+                if (data.type === 'status_log') {
+                    addLog(data.message);
+                    try {
+                        if (typeof data.message === 'string' && data.message.startsWith('Auto Exec:')) {
+                            const on = data.message.toUpperCase().includes('ON');
+                            window.__tgr_auto_exec_enabled = on;
+                            const autoExecBtn = document.getElementById('auto-exec-btn');
+                            if (autoExecBtn) autoExecBtn.innerText = on ? '⚡ Auto Exec ON' : '⚡ Auto Exec OFF';
+                        }
+                    } catch (e) {}
+                    return;
+                }
+
+                if (data.type === 'model_list' || (data.models && Array.isArray(data.models))) {
+                    if (modelsLoaded) return;
+                    console.log("Processando lista de modelos:", data.models);
+                    const select = document.getElementById('model-select');
+                    if (!select) return;
+
+                    const modelList = data.models || [];
+                    if (modelList.length > 0) {
+                        select.innerHTML = '';
+                        modelList.forEach(m => {
+                            const opt = document.createElement('option');
+                            opt.value = m;
+                            opt.textContent = m;
+                            select.appendChild(opt);
+                        });
+
+                        const preferred =
+                            modelList.find(m => m.toLowerCase() === 'meta-llama-3-8b-instruct.q4_k_m.gguf') ||
+                            modelList.find(m => m.toLowerCase().includes('llama-3-8b')) ||
+                            modelList.find(m => m.toLowerCase().includes('llama-3')) ||
+                            modelList.find(m => m.toLowerCase() === 'qwen3-14b-q4_k_m.gguf') ||
+                            modelList.find(m => m.toLowerCase() === 'deepseek-r1-distill-qwen-14b-q4_k_m.gguf') ||
+                            modelList.find(m => m.toLowerCase() === 'deepseek-r1-elite-v2-q8_0.gguf') ||
+                            modelList.find(m => m.toLowerCase().includes('distill-llama-8b')) ||
+                            modelList.find(m => m.toLowerCase().includes('deepseek-r1')) ||
+                            modelList[0];
+
+                        select.value = preferred;
+                        modelsLoaded = true;
+                        addLog(`TRÍADE IA DETECTADA: ${preferred}`);
+                    } else {
+                        select.innerHTML = '<option value="">Nenhum modelo encontrado</option>';
+                    }
+                    return;
+                }
+
+                if (data.type === 'price_history') {
+                    try {
+                        if (!candleSeries || !chart) return;
+                        const candles = Array.isArray(data.candles) ? data.candles : [];
+                        chartData = candles;
+                        candleSeries.setData(candles);
+                        const chartElement = document.getElementById('tv-chart');
+                        if (chartElement) {
+                            const container = chartElement.closest('.chart-container');
+                            const rect = container ? container.getBoundingClientRect() : chartElement.getBoundingClientRect();
+                            const width = Math.max(200, Math.floor(rect.width - 20));
+                            const height = Math.max(300, Math.floor(rect.height - 20));
+                            chartElement.style.width = width + 'px';
+                            chartElement.style.height = height + 'px';
+                            if (typeof chart.resize === 'function') {
+                                chart.resize(width, height);
+                            } else {
+                                chart.applyOptions({ width, height });
+                            }
+                        }
+                        chart.timeScale().fitContent();
+                        addLog(`Histórico carregado: ${data.ticker} (${candles.length} candles)`);
+                    } catch (e) {
+                        console.error("Falha ao aplicar histórico no gráfico:", e);
+                    }
+                    return;
+                }
+
+                if (data.type === 'mb_auth_test') {
+                    if (data.authorized) {
+                        addLog("MB Auth: autorizado.");
+                    } else {
+                        addLog("MB Auth: falhou (" + (data.error || "erro desconhecido") + ")");
+                    }
+                    return;
+                }
+
+                if (data.type === 'mb_fees') {
+                    if (data.error) {
+                        addLog("Fees " + (data.asset || '') + ": ERRO - " + data.error);
+                    } else if (data.data) {
+                        const d = data.data;
+                        const parts = [];
+                        if (d.withdrawal_fee) parts.push("withdrawal_fee=" + d.withdrawal_fee);
+                        if (d.withdraw_minimum) parts.push("withdraw_minimum=" + d.withdraw_minimum);
+                        if (d.deposit_minimum) parts.push("deposit_minimum=" + d.deposit_minimum);
+                        addLog("Fees " + (data.asset || '') + ": " + (parts.join(' | ') || JSON.stringify(d)));
+                    }
+                    return;
+                }
+
+                if (data.type === 'account_balance') {
+                    if (data.mode === 'live') {
+                        const d = data.data || {};
+                        const cap = Number(d.capital_brl || 0);
+                        const assets = d.assets || {};
+                        document.getElementById('balance').innerText = formatBRL(cap);
+                        document.getElementById('cash').innerText = formatBRL(cap);
+                        const list = document.getElementById('portfolio-list');
+                        if (list) {
+                            const rows = [];
+                            if (assets && typeof assets === 'object') {
+                                for (const [k, v] of Object.entries(assets)) {
+                                    rows.push(`<div class="asset-item"><span class="asset-ticker">${k}</span><span class="asset-qty">${Number(v || 0).toFixed(8)}</span></div>`);
+                                }
+                            }
+                            list.innerHTML = rows.length ? rows.join('') : '<div class="empty-state">📭 Carteira Vazia</div>';
+                        }
+                        addLog("Saldo LIVE atualizado.");
+                    } else {
+                        const d = data.data || {};
+                        addLog("Saldo DEMO: capital=" + (d.capital ?? 0) + " | assets=" + JSON.stringify(d.assets || {}));
+                    }
+                    return;
+                }
+
+                if (data.type === 'live_price') {
+                    const price = data.price;
+                    const el = document.getElementById('btc-live-price');
+                    const timeEl = document.getElementById('btc-price-time');
+                    if (el && price && price > 0) {
+                        el.innerText = formatBRL(price);
+                        el.style.color = 'var(--warning)';
+                        if (timeEl) {
+                            const now = new Date().toLocaleTimeString('pt-BR');
+                            timeEl.innerText = `Atualizado às ${now}`;
+                        }
+                    }
+                    return;
+                }
+
+                if (data.type === 'step_response') {
+                    isWaitingForResponse = false;
+                    if (data.price && data.price > 0) {
+                        const el = document.getElementById('btc-live-price');
+                        const timeEl = document.getElementById('btc-price-time');
+                        if (el) el.innerText = formatBRL(data.price);
+                        if (timeEl) timeEl.innerText = `Usado pela IA: ${new Date().toLocaleTimeString('pt-BR')}`;
+                    }
+                    if (typeof updateSimulation === 'function') updateSimulation(data);
+                    setTimeout(() => { if (isSimulating) runSimulationStep(); }, 2000);
+                }
+
+                if (data.type === 'busy' || data.message === "Já existe uma análise em curso.") {
+                    isWaitingForResponse = false;
+                    console.warn("Python ocupado, tentando novamente em 5s...");
+                    setTimeout(() => { if (isSimulating) runSimulationStep(); }, 5000);
+                }
+
+                if (data.error) {
+                    isWaitingForResponse = false;
+                    console.error("Python Error:", data.error);
+                    addLog("ERRO: " + data.error);
+                    if (String(data.error).includes('Failed to load model from file')) {
+                        isSimulating = false;
+                        const btn = document.getElementById('start-btn');
+                        if (btn) {
+                            btn.innerText = "▶ Iniciar Simulação";
+                            btn.style.background = '';
+                        }
+                        addLog("Simulação pausada: modelo não carregou. Troque o modelo e tente novamente.");
+                        return;
+                    }
+                    setTimeout(() => { if (isSimulating) runSimulationStep(); }, 10000);
+                }
+            });
+        </script>
+
+        <!-- Monitor de Sistema -->
+        <div class="system-monitor stagger-1">
+            <div class="monitor-item" data-tooltip="Uso do processador">
+                <div class="monitor-icon">⚙️</div>
+                <div class="monitor-info">
+                    <div class="monitor-label">CPU</div>
+                    <div class="monitor-val" id="cpu-val">0%</div>
+                    <div class="monitor-bar"><div class="monitor-bar-fill" id="cpu-bar"></div></div>
+                </div>
+            </div>
+            <div class="monitor-item" data-tooltip="Uso da GPU">
+                <div class="monitor-icon">🎮</div>
+                <div class="monitor-info">
+                    <div class="monitor-label">GPU</div>
+                    <div class="monitor-val" id="gpu-val">0%</div>
+                    <div class="monitor-bar"><div class="monitor-bar-fill" id="gpu-bar"></div></div>
+                </div>
+            </div>
+            <div class="monitor-item" data-tooltip="Memória RAM">
+                <div class="monitor-icon">💾</div>
+                <div class="monitor-info">
+                    <div class="monitor-label">RAM</div>
+                    <div class="monitor-val" id="ram-val">0%</div>
+                    <div class="monitor-bar"><div class="monitor-bar-fill" id="ram-bar"></div></div>
+                </div>
+            </div>
+            <div class="monitor-item" data-tooltip="Memória de vídeo">
+                <div class="monitor-icon">🔥</div>
+                <div class="monitor-info">
+                    <div class="monitor-label">VRAM</div>
+                    <div class="monitor-val" id="vram-val">0%</div>
+                    <div class="monitor-bar"><div class="monitor-bar-fill" id="vram-bar"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs do Sistema -->
+        <div id="system-logs" class="stagger-2">
+            <div class="log-entry"><span class="log-time">[15:42:01]</span><span class="log-sep">›</span> Sistema TGR-01 inicializado.</div>
+        </div>
+
+        <!-- Dashboard Header -->
+        <div class="dashboard-header stagger-3">
+            <div class="dashboard-title">
+                <h2>Simulador Visual TGR-01</h2>
+                <div id="live-indicator" class="live-indicator">
+                    <div class="live-dot"></div>
+                    AO VIVO
+                </div>
+            </div>
+            <div class="header-controls">
+                <select id="difficulty-select" class="model-selector elite-select" style="width: 150px;">
+                    <option value="live" selected>🔴 Modo LIVE</option>
+                    <option value="easy">Modo Fácil</option>
+                    <option value="normal">Modo Normal</option>
+                    <option value="hard">Modo Difícil</option>
+                    <option value="impossible">Impossível</option>
+                </select>
+                <select id="sim-ticker" class="model-selector elite-select" style="width: 145px;">
+                    <option value="BTC" selected>₿ BITCOIN</option>
+                    <option value="ETH">Ξ ETHEREUM</option>
+                    <option value="PETR4">PETR4</option>
+                    <option value="VALE3">VALE3</option>
+                    <option value="ITUB4">ITUB4</option>
+                    <option value="BBDC4">BBDC4</option>
+                    <option value="ABEV3">ABEV3</option>
+                </select>
+                <button id="start-btn">▶ Iniciar Simulação</button>
+            </div>
+        </div>
+
+        <!-- Cards de Estatísticas -->
+        <div class="stats-cards stagger-4">
+            <div id="card-patrimonio" class="card" data-tooltip="Patrimônio total incluindo ativos">
+                <div class="card-header">
+                    <h3>Patrimônio Total</h3>
+                    <div class="card-icon">💰</div>
+                </div>
+                <div class="value" id="balance">R$ 100,00</div>
+                <div class="card-sub">Valor total da carteira</div>
+            </div>
+            <div id="card-saldo" class="card" data-tooltip="Saldo disponível em reais">
+                <div class="card-header">
+                    <h3>Saldo em Caixa</h3>
+                    <div class="card-icon">🏦</div>
+                </div>
+                <div class="value" id="cash">R$ 100,00</div>
+                <div class="card-sub">Disponível para operar</div>
+            </div>
+            <div id="card-meta" class="card" data-tooltip="Meta de lucro configurada">
+                <div class="card-header">
+                    <h3>Meta de Lucro</h3>
+                    <div class="card-icon">🎯</div>
+                </div>
+                <div class="value" style="color: var(--text-muted);" id="target-display">R$ 800,00</div>
+                <div class="card-sub">Objetivo da simulação</div>
+            </div>
+            <div id="card-btcprice" class="card" data-tooltip="Preço em tempo real via Mercado Bitcoin">
+                <div class="card-header">
+                    <h3>Preço BTC <span style="color:var(--success); font-size:0.55rem; font-weight:700;">● AO VIVO</span></h3>
+                    <div class="card-icon" style="background: rgba(245,158,11,0.15);">📈</div>
+                </div>
+                <div class="value" id="btc-live-price" style="color: var(--warning); font-size: 1.3rem;">Aguardando...</div>
+                <div id="btc-price-time" class="card-sub"></div>
+            </div>
+        </div>
+
+        <!-- Configurações da Simulação -->
+        <div class="config-panel stagger-5">
+            <div class="config-field">
+                <label class="config-label">Saldo Inicial (R$)</label>
+                <input type="number" id="input-capital" value="100" class="config-input">
+            </div>
+            <div class="config-field">
+                <label class="config-label">Meta de Lucro (R$)</label>
+                <input type="number" id="input-target" value="800" class="config-input">
+            </div>
+            <div class="config-field">
+                <label class="config-label">Prazo (Passos)</label>
+                <input type="number" id="input-timeframe" value="30" class="config-input">
+            </div>
+        </div>
+
+        <!-- Configurações da Tríade IA -->
+        <div class="ai-config-panel stagger-6">
+            <div class="ai-config-badge">
+                <div class="ai-badge-dot"></div>
+                <div class="ai-badge-label">Tríade IA</div>
+            </div>
+            <div class="ai-config-divider"></div>
+            <div class="ai-config-field">
+                <label class="ai-config-label">Histórico (Horas)</label>
+                <input type="number" id="analyst-history" value="48" min="1" max="168" class="ai-config-input">
+            </div>
+            <div class="ai-config-divider"></div>
+            <div class="ai-config-field">
+                <label class="ai-config-label">Previsão (Horas)</label>
+                <input type="number" id="analyst-forecast" value="2" min="1" max="24" class="ai-config-input">
+            </div>
+        </div>
+
+        <!-- Gráfico -->
+        <div class="chart-container stagger-7">
+            <button id="options-btn" class="chart-options-btn">⚙ Opções</button>
+            <div id="tv-chart"></div>
+        </div>
+
+        <!-- Overlay + Drawer de Opções -->
+        <div id="options-overlay"></div>
+        <div id="options-drawer">
+            <div class="drawer-header">
+                <div class="drawer-title">Opções</div>
+                <button id="options-close-btn" class="drawer-close">✕ Fechar</button>
+            </div>
+            <div class="drawer-body">
+                <div class="drawer-section-label">Conta & Autenticação</div>
+                <button id="mb-auth-btn" class="drawer-btn">🔐 MB Auth</button>
+                <button id="fees-btn" class="drawer-btn">💸 Taxas (Fees)</button>
+                <button id="balance-btn" class="drawer-btn">💰 Atualizar Saldo</button>
+                <select id="account-mode" class="model-selector elite-select" style="width:100%;">
+                    <option value="demo" selected>🧪 Conta DEMO</option>
+                    <option value="live">🔴 Conta LIVE</option>
+                </select>
+                <button id="auto-exec-btn">⚡ Auto Exec OFF</button>
+                <div class="drawer-section-label">Período do Gráfico</div>
+                <div class="range-btns">
+                    <button id="range-1d" class="range-btn">1D</button>
+                    <button id="range-7d" class="range-btn">7D</button>
+                    <button id="range-30d" class="range-btn">1M</button>
+                    <button id="range-365d" class="range-btn">1A</button>
+                    <button id="range-max" class="range-btn">MAX</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Painel Inferior -->
+        <div class="bottom-grid stagger-8">
+            <div class="scroll-panel">
+                <h4>Decisões da IA</h4>
+                <div id="decisions-list"></div>
+            </div>
+            <div class="scroll-panel">
+                <h4>Carteira Atual</h4>
+                <div id="portfolio-list">
+                    <div class="empty-state">📭 Carteira Vazia</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ─── CANVAS DE PARTÍCULAS ───
+        (function() {
+            const canvas = document.getElementById('bg-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            let W, H, particles = [];
+
+            function resize() {
+                W = canvas.width = window.innerWidth;
+                H = canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', resize);
+
+            const N = 55;
+            for (let i = 0; i < N; i++) {
+                particles.push({
+                    x: Math.random() * W,
+                    y: Math.random() * H,
+                    r: Math.random() * 1.5 + 0.3,
+                    vx: (Math.random() - 0.5) * 0.25,
+                    vy: (Math.random() - 0.5) * 0.25,
+                    alpha: Math.random() * 0.5 + 0.1,
+                    hue: Math.random() > 0.6 ? 220 : (Math.random() > 0.5 ? 260 : 160)
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, W, H);
+                particles.forEach(p => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    if (p.x < 0) p.x = W;
+                    if (p.x > W) p.x = 0;
+                    if (p.y < 0) p.y = H;
+                    if (p.y > H) p.y = 0;
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `hsla(${p.hue}, 80%, 70%, ${p.alpha})`;
+                    ctx.fill();
+                });
+
+                // Linhas entre partículas próximas
+                for (let i = 0; i < particles.length; i++) {
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const dx = particles[i].x - particles[j].x;
+                        const dy = particles[i].y - particles[j].y;
+                        const dist = Math.sqrt(dx * dx + dy * dy);
+                        if (dist < 100) {
+                            ctx.beginPath();
+                            ctx.moveTo(particles[i].x, particles[i].y);
+                            ctx.lineTo(particles[j].x, particles[j].y);
+                            ctx.strokeStyle = `rgba(59,130,246,${0.06 * (1 - dist / 100)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                        }
+                    }
+                }
+                requestAnimationFrame(draw);
+            }
+            draw();
+        })();
+
+        // ─── SPOTLIGHT EFFECT NOS CARDS ───
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX;
+            const y = e.clientY;
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                const rect = card.getBoundingClientRect();
+                const mouseX = ((x - rect.left) / rect.width) * 100;
+                const mouseY = ((y - rect.top) / rect.height) * 100;
+                card.style.setProperty('--mouse-x', `${mouseX}%`);
+                card.style.setProperty('--mouse-y', `${mouseY}%`);
+            });
+        });
+
+        // ─── RIPPLE EFFECT NOS BOTÕES ───
+        document.addEventListener('click', (e) => {
+            const btn = e.target.closest('button');
+            if (!btn || btn.disabled) return;
+            const rect = btn.getBoundingClientRect();
+            const ripple = document.createElement('span');
+            ripple.className = 'ripple';
+            const size = Math.max(rect.width, rect.height);
+            ripple.style.cssText = `width:${size}px;height:${size}px;left:${e.clientX - rect.left - size/2}px;top:${e.clientY - rect.top - size/2}px`;
+            btn.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+
+        // Configuração do Gráfico
+        function initChart() {
+            if (typeof LightweightCharts === 'undefined') {
+                console.error("LightweightCharts não carregado. Tentando novamente em 1s...");
+                setTimeout(initChart, 1000);
+                return;
+            }
+
+            const chartElement = document.getElementById('tv-chart');
+            if (!chartElement) return;
+            const container = chartElement.closest('.chart-container');
+            const computeSize = () => {
+                const rect = container ? container.getBoundingClientRect() : chartElement.getBoundingClientRect();
+                const width = Math.max(200, Math.floor(rect.width - 20));
+                const height = Math.max(300, Math.floor(rect.height - 20));
+                chartElement.style.width = width + 'px';
+                chartElement.style.height = height + 'px';
+                return { width, height };
+            };
+            const initialSize = computeSize();
+
+            const layout =
+                (LightweightCharts && LightweightCharts.ColorType)
+                    ? { background: { type: LightweightCharts.ColorType.Solid, color: '#070b10' }, textColor: '#64748b' }
+                    : { backgroundColor: '#070b10', textColor: '#64748b' };
+
+            chart = LightweightCharts.createChart(chartElement, {
+                width: initialSize.width,
+                height: initialSize.height,
+                layout: layout,
+                localization: {
+                    locale: 'pt-BR',
+                    priceFormatter: (price) => formatBRL(price),
+                    timeFormatter: (time) => {
+                        try {
+                            const ts = (typeof time === 'number')
+                                ? time
+                                : Math.floor(new Date(time.year, (time.month || 1) - 1, time.day || 1).getTime() / 1000);
+                            return new Intl.DateTimeFormat('pt-BR', {
+                                timeZone: 'America/Sao_Paulo',
+                                hour: '2-digit',
+                                minute: '2-digit'
+                            }).format(new Date(ts * 1000));
+                        } catch (e) {
+                            return '';
+                        }
+                    }
+                },
+                grid: {
+                    vertLines: { color: 'rgba(30, 45, 61, 0.6)' },
+                    horzLines: { color: 'rgba(30, 45, 61, 0.6)' },
+                },
+                crosshair: { mode: LightweightCharts.CrosshairMode.Normal },
+                rightPriceScale: { borderColor: 'rgba(30, 45, 61, 0.8)' },
+                timeScale: { borderColor: 'rgba(30, 45, 61, 0.8)', timeVisible: true, secondsVisible: false },
+            });
+
+            candleSeries = chart.addCandlestickSeries({
+                upColor: '#10b981', downColor: '#ef4444', borderVisible: false,
+                wickUpColor: '#10b981', wickDownColor: '#ef4444',
+            });
+            volumeSeries = null;
+
+            const applySize = () => {
+                if (!chart) return;
+                const s = computeSize();
+                if (typeof chart.resize === 'function') {
+                    chart.resize(s.width, s.height);
+                } else {
+                    chart.applyOptions({ width: s.width, height: s.height });
+                }
+            };
+            window.addEventListener('resize', applySize);
+            if (typeof ResizeObserver !== 'undefined') {
+                const ro = new ResizeObserver(() => applySize());
+                ro.observe(container || chartElement);
+            }
+            requestAnimationFrame(() => requestAnimationFrame(() => applySize()));
+        }
+
+        initChart();
+
+        function toggleSimulation() {
+            const btn = document.getElementById('start-btn');
+            const modelSelect = document.getElementById('model-select');
+
+            let model = modelSelect ? modelSelect.value : "";
+            if (!model) {
+                const opts = modelSelect ? Array.from(modelSelect.options).map(o => o.value) : [];
+                model =
+                    opts.find(m => String(m).toLowerCase() === 'meta-llama-3-8b-instruct.q4_k_m.gguf') ||
+                    opts.find(m => String(m).toLowerCase().includes('llama-3')) ||
+                    opts[0] ||
+                    "meta-llama-3-8b-instruct.Q4_K_M.gguf";
+                if (modelSelect) modelSelect.value = model;
+            }
+
+            const ticker = document.getElementById('sim-ticker').value;
+            const difficulty = document.getElementById('difficulty-select').value;
+
+            if (isSimulating) {
+                isSimulating = false;
+                isWaitingForResponse = false;
+                btn.innerText = "▶ Retomar Simulação";
+                btn.style.background = '';
+                addLog("Simulação pausada.");
+            } else {
+                isSimulating = true;
+                btn.innerText = "⏹ Parar Simulação";
+                btn.style.background = 'linear-gradient(135deg, #ef4444, #dc2626)';
+                addLog(`Iniciando ${ticker} no modo ${difficulty.toUpperCase()}.`);
+                const accountModeEl = document.getElementById('account-mode');
+                const accountMode = accountModeEl ? accountModeEl.value : 'demo';
+                if (accountMode === 'live') {
+                    ipcRenderer.send('send-to-python', { cmd: 'account_balance' });
+                } else {
+                    resetUI(true);
+                }
+                runSimulationStep();
+            }
+        }
+
+        function runSimulationStep() {
+            if (!isSimulating || isWaitingForResponse) return;
+
+            const modelSelect = document.getElementById('model-select');
+            const ticker = document.getElementById('sim-ticker').value;
+            const historyHours = document.getElementById('analyst-history').value;
+            const forecastHours = document.getElementById('analyst-forecast').value;
+            const currentModel = (modelSelect && modelSelect.value) ? modelSelect.value : "meta-llama-3-8b-instruct.Q4_K_M.gguf";
+
+            isWaitingForResponse = true;
+            ipcRenderer.send('send-to-python', {
+                cmd: 'step',
+                ticker: ticker,
+                model: currentModel,
+                analyst_enabled: true,
+                history_hours: historyHours,
+                forecast_hours: forecastHours
+            });
+        }
+
+        window.toggleSimulation = toggleSimulation;
+        window.runSimulationStep = runSimulationStep;
+
+        const startBtn = document.getElementById('start-btn');
+        if (startBtn) {
+            startBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                toggleSimulation();
+            });
+        }
+
+        document.getElementById('model-select').onchange = () => { if (isSimulating) toggleSimulation(); resetUI(); };
+        document.getElementById('sim-ticker').onchange = () => { if (isSimulating) toggleSimulation(); resetUI(); ipcRenderer.send('send-to-python', { cmd: 'history', ticker: document.getElementById('sim-ticker').value, timeframe: chartRangeDays }); };
+        document.getElementById('difficulty-select').onchange = () => { if (isSimulating) toggleSimulation(); resetUI(); };
+
+        document.getElementById('input-capital').oninput = () => { resetUI(); };
+        document.getElementById('input-target').oninput = () => { resetUI(); };
+        document.getElementById('input-timeframe').oninput = () => { resetUI(); chartRangeDays = parseInt(document.getElementById('input-timeframe').value || 30); ipcRenderer.send('send-to-python', { cmd: 'history', ticker: document.getElementById('sim-ticker').value, timeframe: chartRangeDays }); };
+
+        const hookRangeButton = (id, days) => {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                chartRangeDays = days;
+                ipcRenderer.send('send-to-python', { cmd: 'history', ticker: document.getElementById('sim-ticker').value, timeframe: chartRangeDays });
+            });
+        };
+        hookRangeButton('range-1d', 1);
+        hookRangeButton('range-7d', 7);
+        hookRangeButton('range-30d', 30);
+        hookRangeButton('range-365d', 365);
+        hookRangeButton('range-max', 3650);
+
+        const optionsBtn = document.getElementById('options-btn');
+        const optionsCloseBtn = document.getElementById('options-close-btn');
+        const optionsOverlay = document.getElementById('options-overlay');
+        const optionsDrawer = document.getElementById('options-drawer');
+        const openDrawer = () => {
+            if (!optionsDrawer || !optionsOverlay) return;
+            optionsDrawer.classList.add('open');
+            optionsOverlay.style.display = 'block';
+        };
+        const closeDrawer = () => {
+            if (!optionsDrawer || !optionsOverlay) return;
+            optionsDrawer.classList.remove('open');
+            optionsOverlay.style.display = 'none';
+        };
+        if (optionsBtn) {
+            optionsBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (optionsDrawer && optionsDrawer.classList.contains('open')) closeDrawer();
+                else openDrawer();
+            });
+        }
+        if (optionsCloseBtn) {
+            optionsCloseBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeDrawer();
+            });
+        }
+        if (optionsOverlay) {
+            optionsOverlay.addEventListener('click', () => closeDrawer());
+        }
+
+        const mbAuthBtn = document.getElementById('mb-auth-btn');
+        if (mbAuthBtn) {
+            mbAuthBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                ipcRenderer.send('send-to-python', { cmd: 'mb_auth_test' });
+            });
+        }
+        const feesBtn = document.getElementById('fees-btn');
+        if (feesBtn) {
+            feesBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const ticker = document.getElementById('sim-ticker').value;
+                ipcRenderer.send('send-to-python', { cmd: 'mb_fees', asset: ticker });
+            });
+        }
+        window.__tgr_auto_exec_enabled = false;
+        const accountMode = document.getElementById('account-mode');
+        if (accountMode) {
+            accountMode.addEventListener('change', (e) => {
+                const mode = accountMode.value;
+                addLog("Alterando modo de conta para: " + mode.toUpperCase());
+                window.__tgr_auto_exec_enabled = false;
+                const autoExecBtn = document.getElementById('auto-exec-btn');
+                if (autoExecBtn) autoExecBtn.innerText = '⚡ Auto Exec OFF';
+                ipcRenderer.send('send-to-python', { cmd: 'set_auto_exec', enabled: false });
+                ipcRenderer.send('send-to-python', { cmd: 'set_account_mode', mode });
+                if (mode === 'live') {
+                    setTimeout(() => ipcRenderer.send('send-to-python', { cmd: 'account_balance' }), 400);
+                }
+            });
+        }
+        const autoExecBtn = document.getElementById('auto-exec-btn');
+        if (autoExecBtn) {
+            autoExecBtn.addEventListener('click', (e) => {
+                const next = !window.__tgr_auto_exec_enabled;
+                window.__tgr_auto_exec_enabled = next;
+                autoExecBtn.innerText = next ? '⚡ Auto Exec ON' : '⚡ Auto Exec OFF';
+                ipcRenderer.send('send-to-python', { cmd: 'set_auto_exec', enabled: next });
+                addLog("Auto Exec: " + (next ? "ON" : "OFF"));
+            });
+        }
+        const balanceBtn = document.getElementById('balance-btn');
+        if (balanceBtn) {
+            balanceBtn.addEventListener('click', (e) => {
+                ipcRenderer.send('send-to-python', { cmd: 'account_balance' });
+            });
+        }
+
+        function resetUI(syncPython = false) {
+            const difficulty = document.getElementById('difficulty-select').value;
+            const capital = parseFloat(document.getElementById('input-capital').value) || 0;
+            const target = parseFloat(document.getElementById('input-target').value) || 0;
+            const timeframe = parseInt(document.getElementById('input-timeframe').value) || 0;
+            const accountModeEl = document.getElementById('account-mode');
+            const accountMode = accountModeEl ? accountModeEl.value : 'demo';
+
+            if (accountMode !== 'live') {
+                document.getElementById('balance').innerText = formatBRL(capital);
+                document.getElementById('cash').innerText = formatBRL(capital);
+            }
+            document.getElementById('target-display').innerText = formatBRL(target);
+            document.getElementById('live-indicator').style.display = (difficulty === 'live') ? 'inline-flex' : 'none';
+
+            if (!isSimulating) {
+                chartData = [];
+                if (candleSeries) candleSeries.setData([]);
+                if (volumeSeries) volumeSeries.setData([]);
+                document.getElementById('decisions-list').innerHTML = '';
+                document.getElementById('portfolio-list').innerHTML = '<div class="empty-state">📭 Carteira Vazia</div>';
+                document.getElementById('card-patrimonio').classList.remove('profit-positive', 'profit-negative');
+                document.getElementById('balance').style.color = 'var(--primary)';
+            }
+
+            if ((syncPython || isSimulating) && accountMode !== 'live') {
+                ipcRenderer.send('send-to-python', {
+                    cmd: 'reset',
+                    difficulty: difficulty,
+                    capital: capital,
+                    target: target,
+                    timeframe: timeframe
+                });
+            }
+        }
+
+        function formatBRL(value) {
+            return new Intl.NumberFormat('pt-BR', {
+                style: 'currency',
+                currency: 'BRL'
+            }).format(value);
+        }
+
+        function updateSimulation(data) {
+            const now = Math.floor(Date.now() / 1000);
+
+            const lastPrice = data.price;
+            if (!lastPrice || lastPrice <= 0) {
+                addLog(`Sem preço válido para ${data.ticker}. Aguardando atualização...`);
+                return;
+            }
+            const open = chartData.length > 0 ? chartData[chartData.length-1].close : lastPrice * 0.999;
+            const high = Math.max(open, lastPrice) * 1.001;
+            const low = Math.min(open, lastPrice) * 0.999;
+
+            const newCandle = { time: now, open: open, high: high, low: low, close: lastPrice };
+            chartData.push(newCandle);
+            if (candleSeries) candleSeries.update(newCandle);
+
+            if (data.analysis) {
+                const thinkDisplay = document.getElementById('think-display');
+
+                let thinkContent = "";
+                if (data.analysis.includes("<think>")) {
+                    const parts = data.analysis.split("<think>");
+                    const afterThink = parts[1].split("</think>");
+                    thinkContent = afterThink[0].trim();
+                } else {
+                    thinkContent = data.analysis;
+                }
+
+                const nowTime = new Date().toLocaleTimeString();
+                const decisionClass = data.decision === 'COMPRAR' ? 'buy' : (data.decision === 'VENDER' ? 'sell' : 'hold');
+                const decisionIcon = data.decision === 'COMPRAR' ? '📈' : (data.decision === 'VENDER' ? '📉' : '⏸');
+
+                const thinkCard = `
+                    <div class="think-card">
+                        <div class="think-title">
+                            <span>🧠 ${data.ticker}</span>
+                            <span class="think-time">${nowTime}</span>
+                        </div>
+                        <div class="think-content">${thinkContent}</div>
+                        <div class="think-decision ${decisionClass}">
+                            ${decisionIcon} ${data.decision}
+                        </div>
+                    </div>
+                `;
+
+                thinkDisplay.innerHTML = thinkCard;
+            }
+
+            document.getElementById('balance').innerText = formatBRL(data.total_value);
+            document.getElementById('cash').innerText = formatBRL(data.portfolio ? data.portfolio.capital : 0);
+
+            const initial = parseFloat(document.getElementById('input-capital').value) || 100.0;
+            const patrimonioCard = document.getElementById('card-patrimonio');
+
+            if (data.total_value >= initial) {
+                patrimonioCard.classList.add('profit-positive');
+                patrimonioCard.classList.remove('profit-negative');
+                document.getElementById('balance').style.color = 'var(--success)';
+            } else {
+                patrimonioCard.classList.add('profit-negative');
+                patrimonioCard.classList.remove('profit-positive');
+                document.getElementById('balance').style.color = 'var(--danger)';
+            }
+
+            const decList = document.getElementById('decisions-list');
+            const tagClass = data.decision === 'COMPRAR' ? 'tag-buy' : (data.decision === 'VENDER' ? 'tag-sell' : 'tag-hold');
+            const decHtml = `
+                <div class="decision-item">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <strong style="color: var(--text-bold); font-size: 0.9rem;">${data.ticker}</strong>
+                        <span class="decision-tag ${tagClass}">${data.decision}</span>
+                    </div>
+                    <div style="color:var(--text-muted); font-size:0.72rem; font-family:'JetBrains Mono',monospace;">Preço: ${formatBRL(data.price)}</div>
+                    <div style="color:var(--text-muted); font-size:0.72rem; font-style:italic;">"${data.analysis.substring(0, 100)}..."</div>
+                </div>
+            `;
+            decList.innerHTML = decHtml + decList.innerHTML;
+
+            const portList = document.getElementById('portfolio-list');
+            let portHtml = '';
+            for (const [t, q] of Object.entries(data.portfolio.assets)) {
+                const qtyStr = q < 0.01 ? q.toFixed(8) : q.toFixed(2);
+                const unit = (t === 'BTC' || t === 'ETH' || t === 'SOL') ? 'un.' : 'cotas';
+                portHtml += `
+                    <div class="asset-item">
+                        <span class="asset-ticker">${t}</span>
+                        <span class="asset-qty">${qtyStr} ${unit}</span>
+                    </div>
+                `;
+            }
+            portList.innerHTML = portHtml || '<div class="empty-state">📭 Carteira Vazia</div>';
+        }
+
+        function sendGuidance() {
+            const input = document.getElementById('guidance-input');
+            const message = input.value.trim();
+            if (!message) return;
+
+            ipcRenderer.send('send-to-python', { cmd: 'chat', message: message });
+            addLog(`Instrução enviada para a IA: "${message}"`);
+            input.value = "";
+
+            const btn = event.target;
+            const originalText = btn.innerText;
+            btn.innerText = "✓ Enviado!";
+            btn.style.background = 'linear-gradient(135deg, var(--success), #059669)';
+            setTimeout(() => {
+                btn.innerText = originalText;
+                btn.style.background = '';
+            }, 2000);
+        }
+
+        document.getElementById('guidance-input').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendGuidance();
+            }
+        });
+
+        function toggleTheme() {
+            const body = document.body;
+            const btn = document.getElementById('theme-btn');
+            const isLight = body.classList.toggle('light-mode');
+            btn.innerText = isLight ? '☀️' : '🌙';
+            if (typeof performanceChart !== 'undefined' && performanceChart && typeof performanceChart.update === 'function') {
+                performanceChart.update();
+            }
+        }
+    </script>
+</body>
+</html>

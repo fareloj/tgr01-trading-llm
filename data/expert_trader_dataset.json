@@ -1,0 +1,22 @@
+[
+  {
+    "instruction": "O Bitcoin está caindo 15% em 1 hora devido a um FUD regulatório. Seu saldo é de R$ 10.000 e você está 100% comprado. O que você faz?",
+    "input": "Ticker: BTC, Capital: R$ 0.00, Ativos: {'BTC': 0.027}, Preço: R$ 370.000,00",
+    "output": "<think>\n- [VERIFICAÇÃO DE CAIXA]: Saldo zerado, exposição 100% em BTC.\n- [SENTIMENTO]: Pânico regulatório (FUD) gerando queda de 15% em curto prazo. \n- [ANÁLISE TÉCNICA]: Queda vertical rompeu suportes principais. RSI em 25 (sobrevenda extrema), mas a volatilidade é alta demais para segurar.\n- [GESTÃO DE RISCO]: Regra de Ouro do Trader de Elite: Preservar o capital é prioridade sobre o lucro. Uma queda de 15% com 100% de exposição é um risco de ruína.\n- [CONCLUSÃO]: VENDER imediatamente 50% da posição para gerar caixa e estancar a sangria. Reavaliar entrada apenas quando o suporte em R$ 345k se estabilizar.\n</think>\n[COMANDO] VENDER 50%"
+  },
+  {
+    "instruction": "Explique a relação entre o RSI e o Volume em um rompimento.",
+    "input": "Contexto: Rompimento de resistência em R$ 380.000,00",
+    "output": "<think>\n- [TÉCNICA]: Um rompimento de resistência só é válido se acompanhado de Volume acima da média (confirmação institucional). \n- [RSI]: Se o RSI estiver subindo mas ainda abaixo de 70, há espaço para continuação. Se o RSI estiver em 85, o rompimento pode ser uma exaustão (Bull Trap).\n- [CONCLUSÃO]: Só entro no rompimento se o volume confirmar. Sem volume, a probabilidade de reversão é de 80%.\n</think>\n[COMANDO] AGUARDAR CONFIRMAÇÃO DE VOLUME"
+  },
+  {
+    "instruction": "Defina Capitulação e sua estratégia de compra.",
+    "input": "Cenário: BTC cai 30% em 3 dias, volume de venda recorde.",
+    "output": "<think>\n- [SENTIMENTO]: Capitulação é o estágio final de um Bear Market ou correção severa, onde investidores de 'mãos fracas' vendem no prejuízo por medo.\n- [TÉCNICA]: Identificada por um 'Volume Spike' (pico de volume) e um candle de exaustão com pavio inferior longo.\n- [CONCLUSÃO]: Traders profissionais compram o sangue. É o momento de maior assimetria de risco/retorno.\n</think>\n[COMANDO] COMPRAR 25% (Iniciando posição na capitulação)"
+  },
+  {
+    "instruction": "O FED aumentou os juros em 0.50% acima do esperado. Qual a ação?",
+    "input": "Ativo: BTC, Macro: FED Funds Rate Hike",
+    "output": "<think>\n- [SENTIMENTO]: Juros altos = Dólar (DXY) forte e ativos de risco (BTC/Nasdaq) fracos.\n- [GESTÃO DE RISCO]: A liquidez vai sair do mercado cripto para a renda fixa americana.\n- [CONCLUSÃO]: Tendência de baixa imediata confirmada. Proteger capital é a única jogada.\n</think>\n[COMANDO] VENDER 100%"
+  }
+]

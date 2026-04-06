@@ -1,0 +1,2604 @@
+API Mercado Bitcoin ( v5.36.1 )
+Baixe a especificação OpenAPI:Download
+
+Suporte à API : contato@mercadobitcoin.com.br
+URL: https://suporte.mercadobitcoin.com.br
+Visão geral
+Antes de usar as APIs do Mercado Bitcoin, consulte aqui as disposições dos Termos de Serviço das APIs.
+
+Ponto final
+Todas as requisições são feitas com /api/v4contexto (exceto /oauth2/token).
+
+API WebSocket
+Se você está procurando a documentação da API WebSocket, clique aqui.
+
+Limite de taxa
+O limite de taxa padrão é de 500 solicitações por minuto.
+
+Considerando informações públicas e privadas. Cada endpoint possui seu próprio limite de taxa, conforme descrito na seção de endpoints. Caso precise aumentar esse limite, entre em contato conosco pelo e-mail trade.support@mercadobitcoin.com.br .
+
+Erros
+Exemplos de erros de domínio
+Nossos erros seguirão um padrão em cada retorno de solicitação inválida.
+
+Neles, você encontrará um mapeamento de informações que indicará a localização e o tipo de erro, além de uma descrição para melhor esclarecê-lo.
+
+DOMAIN= Domínio de erro
+
+Exemplo: NEGOCIAÇÃO (Serviços de negociação)
+
+MODULE= Caso de uso que está em execução
+
+Exemplo: GET_ORDER (endpoint de pesquisa de pedido por ID)
+
+ERROR= Erro específico causado na solicitação
+
+Exemplo: ORDER_NOT_FOUND (o ID usado para a pesquisa não existe em nosso banco de dados)
+
+Código de status da resposta:400
+
+carga útil do corpo de resposta
+
+{
+"code": "TRADING|GET_ORDER|ORDER_NOT_FOUND",
+"message": "This order_id not found"
+}
+Possíveis erros retornam
+Erro	Descrição
+API_INDISPONÍVEL	API temporariamente desativada
+PROIBIDO	Login ou senha inválidos
+SÍMBOLO_INVÁLIDO	O parâmetro {symbol} não existe ou não está no formato BASE-QUOTE, por exemplo: BTC-BRL
+PARÂMETRO_INVÁLIDO	Valor de parâmetro inválido
+SALDO INSUFICIENTE	Saldo insuficiente para realizar a operação.
+PEDIDO NÃO ENCONTRADO	Este ID de pedido não foi encontrado.
+ENDEREÇO ​​NÃO REGISTRADO	Endereço não registrado ou marcado como confiável
+PROBLEMA_DE_TRANSFERÊNCIA	Problema na transferência de moeda digital
+ACESSO INVÁLIDO	Tentativa de acessar um método de persistência com uma chave somente leitura.
+PEDIDO_PROCESSADO	Este pedido já foi processado ou cancelado.
+CONTA BANCÁRIA INVÁLIDA	Conta bancária não registrada ou não marcada como confiável.
+VALOR_DE_SAQUE_INVÁLIDO	O saque para conta poupança deve ser inferior a R$ 5.000,00.
+LIMITE_DE_SAQUE	Esse valor excede o limite de saque do Realis nas últimas 24 horas.
+LIMITE DE SAQUE_DIGITAL	Esse valor excede o limite de saque de moeda digital das últimas 24 horas.
+VALOR MÍNIMO DE SAQUE	O valor mínimo para saques em Reais é de R$ 50,00.
+TRANSFERÊNCIAS_MÍNIMAS_DE_BITCOIN	O valor mínimo para transferências de Bitcoin para endereços externos é de 0,001 BTC.
+TRANSFERÊNCIAS MÍNIMAS DE LITECOIN	O valor mínimo para transferências de Litecoin para um endereço externo é de 0,009 LTC.
+MIN_MAX_BITCOIN_EXCEDENDO	Quantidade mínima ou máxima de Bitcoin excedida
+MIN_MAX_LITECOIN_EXCEDENDO	Quantidade mínima ou máxima de Litecoin excedida
+MIN_MAX_BRL_EXCEDENDO	Preço unitário mínimo (BRL 0,01) ou máximo excedido
+STATUS_DUPLICADO	Status duplicado
+VALOR_DE_STATUS_INVÁLIDO	O valor do status é inválido.
+INVALID_DECIMAL_CASAS	Número inválido de casas decimais inserido
+TAMANHO_DO_PARÂMETRO_GRANDE	Tamanho do parâmetro maior que o permitido
+ID_DE_TRANSFERÊNCIA_INVÁLIDO	Transferência inválida. O ID inserido não existe em sua conta.
+TRANSFERÊNCIAS MÍNIMAS_BCASH	O valor mínimo de transferências do BCash para um endereço externo é de 0,001 BCH.
+MIN_MAX_BCASH_EXCEDIDO	Valor mínimo ou máximo de BCash excedido
+TRANSFERÊNCIAS_MÍNIMAS_DE_XRP	O valor mínimo de transferência de XRP (Ripple) para um endereço externo é de 10 XRP.
+MIN_MAX_XRP_EXCEDENDO	Quantidade mínima ou máxima de XRP excedida
+TRANSFERÊNCIAS MÍNIMAS DE ETHEREUM	O valor mínimo de transferência do Ethereum para um endereço externo é de 0,004 ETH.
+MIN_MAX_ETHEREUM_EXCEDENDO	Quantidade mínima ou máxima de Ethereum excedida
+ENDEREÇO_INVÁLIDO	Endereço inválido para transferência.
+TAXA_DE_SOLICITAÇÕES_EXCEDIDA	A taxa de solicitações excedeu o limite de solicitações no intervalo
+SOLICITAÇÃO NEGADA	Solicitação negada: alta taxa de solicitações ou solicitação inválida.
+SOLICITAÇÃO_BLOQUEADA	Solicitações bloqueadas temporariamente
+PEDIDO EM PROCESSAMENTO	Seu pedido está sendo processado. Caso haja algum problema, seu saldo será estornado.
+PREÇO_MONITOR_DE_ERROS	Ocorreu um erro inesperado no monitor de preços.
+SALDO RESERVADO NÃO CANCELADO	Saldo reservado, não cancelado.
+SALDO DE RESERVA DE ERRO	Ocorreu um erro inesperado na reserva de saldo.
+ERRO_LEGADO_FAÇA_PEDIDO	Ocorreu um erro inesperado ao criar o pedido.
+ERRO_PUBLICAR_ORDEM	Ocorreu um erro inesperado ao publicar o pedido.
+PREÇO_LIMITE_INVÁLIDO	O valor do Limite de Preço deve ser menor que o valor do Limite de Stop.
+PEDIDO_DUPLICADO	Já existe um pedido criado.
+SALDO NÃO RESERVADO	Saldo não reservado
+PREÇO_LIMITE_MÁXIMO_INVÁLIDO	O preço limite é superior ao valor máximo.
+PREÇO LIMITE_MÍNIMO_INVÁLIDO	O preço limite é inferior ao valor mínimo.
+QUANTIDADE_MÁXIMA_INVÁLIDA	A quantidade (volume) é maior que o valor máximo.
+QUANTIDADE_MÍNIMA_INVÁLIDA	A quantidade (volume) é inferior ao valor mínimo.
+PAR_INVÁLIDO	Base ou cotação é inválida
+LADO_INVÁLIDO	O lado deve vender em ordens stop-limit.
+PREÇO_DE_PARADA_INVÁLIDO	O parâmetro limitPrice não pode ser maior que stopPrice.
+CAMPO_AUSENTE	O parâmetro stopPrice não pode estar vazio em ordens stoplimit.
+REDES DE ATIVOS NÃO ENCONTRADAS	O recurso não pode existir ou não há nenhuma rede ativa.
+REDE DE SÍMBOLOS INVÁLIDO	Símbolo inválido ou rede inválida
+DEPÓSITO INDISPONÍVEL	Depósito indisponível ou desativado para o símbolo
+Exemplo de erro de não autorizado
+Código de status da resposta:401
+
+carga útil do corpo de resposta
+
+{
+"error": {
+"code": 401,
+"status": "Unauthorized",
+"reason": "Access token is not active",
+"message": "Access credentials are invalid"
+}
+}
+Exemplo de erro proibido
+Código de status da resposta:403
+
+carga útil do corpo de resposta
+
+{
+"error": {
+"code": 403,
+"status": "Forbidden",
+"message": "Access credentials are not sufficient to access this resource"
+}
+}
+Exemplo de erro interno do servidor
+Código de status da resposta:500
+
+carga útil do corpo de resposta
+
+{
+"code": "API|INTERNAL_SERVER_ERROR",
+"message": "An unexpected error has occurred"
+}
+Autenticação
+Credencial do Cliente
+Este é um client_credentialfluxo OAuth2.
+
+Ele usa o ID e o segredo do cliente para autenticar um usuário. Esses dados são enviados como parâmetros para o endpoint /oauth2/token .
+
+O client_id refere-se a API key ide o client_secret a API key secret.
+
+Você precisa gerar uma chave de API (ID e segredo) na plataforma MercadoBitcoin. Siga este link: Gerar token e segredo de API
+
+Se o ID e o segredo forem válidos, o servidor emite um token de acesso ( access_token) e o retorna na resposta. O token de acesso precisa ser enviado em todas as solicitações no Authorizationcabeçalho.
+
+Portador
+Insira o token com o Bearer:prefixo, por exemplo, "Bearer abcde12345".
+
+Tipo de esquema de segurança	Chave de API
+Nome do parâmetro do cabeçalho :	Autorização
+Dados públicos
+Obtenha taxas da Asset
+
+pegar
+/{ativo}/taxas
+Solicitação de taxa de saque de ativos (taxa de rede)
+
+Limite de taxa:1 requisição/segundo
+Parâmetros do caminho
+ativo
+obrigatório
+corda
+Ativo instrumental na forma BASE (ex: USDC)
+
+Parâmetros de consulta
+rede	
+corda
+Rede de ativos. Caso não seja informada, utiliza a rede padrão do ativo.
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+ativo	
+corda
+Ativo do instrumento selecionado (igual ao solicitado)
+
+rede	
+corda
+Rede de retirada
+
+depósito_mínimo	
+corda
+Quantidade mínima de ativos para depósito
+
+confirmações_de_depósito_obrigatórias	
+corda
+Confirmações da rede necessárias para confirmar o depósito
+
+saque_mínimo	
+corda
+Quantidade mínima de ativos para saque
+
+taxa_de_saque	
+corda
+Valor da taxa para cobrir os custos da transação (valor correspondente ao campo "tx_fee" do endpoint POST/withdrawCoin )
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"asset": "USDC",
+"network": "stellar",
+"deposit_minimum": "0.004",
+"deposit_confirmations_required": "3",
+"withdraw_minimum": "0.001",
+"withdrawal_fee": "0.01"
+}
+Obtenha o OrderBook
+
+pegar
+/{symbol}/orderbook
+Obtenha o livro de ofertas atual (profundidade de mercado) para o instrumento.
+
+Limite de taxa:1 requisição/segundo
+Parâmetros do caminho
+símbolo
+obrigatório
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL)
+
+Parâmetros de consulta
+limite	
+corda
+Limite de dados de resposta do livro de ofertas por lado ( asks, bids). Máximo permitido: 1000
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+pergunta	
+Matriz de strings
+Matriz de matrizes de números (OrderbookItem). Matriz de matrizes com dois elementos de string - preço e volume. Está ordenada por preço em ordem crescente.
+
+lances	
+Matriz de strings
+Matriz de matrizes de números (OrderbookItem). Matriz de matrizes com dois elementos de string - preço e volume. Está ordenada por preço em ordem crescente.
+
+carimbo de data/hora	
+número
+Data e hora em que o livro de ordens foi gerado.
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"asks": [
+"1.0001",
+"1.0001"
+],
+"bids": [
+"1.0001",
+"1.0001"
+],
+"timestamp": 0
+}
+Lista de transações
+
+pegar
+/{symbol}/negociações
+Liste as negociações (execuções).
+
+Limite de taxa:1 requisição/segundo
+Parâmetros do caminho
+símbolo
+obrigatório
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL)
+
+Parâmetros de consulta
+maré	
+inteiro
+ID da transação para encontrar
+
+desde	
+inteiro
+Já que o ID da transação precisa ser encontrado.
+
+de	
+inteiro
+Timestamp Unix (UTC) da barra obrigatória mais à esquerda. {to} é obrigatório.
+
+para	
+inteiro
+Timestamp Unix (UTC) da barra obrigatória mais à direita. {from} é obrigatório.
+
+limite	
+inteiro
+Limite de resultados. Máximo 1000
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+Variedade ( )
+quantia	
+corda
+Quantidade de criptomoedas transacionadas
+
+data	
+inteiro
+Data de criação da transação
+
+preço	
+corda
+Preço de troca
+
+maré	
+inteiro
+ID comercial
+
+tipo	
+corda
+Tipo de transação (compra ou venda)
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+[
+{
+"amount": "1",
+"date": 1629989121,
+"price": "15000",
+"tid": 2,
+"type": "sell"
+}
+]
+Lista de velas
+
+pegar
+/velas
+Solicitação de barras de histórico (velas).
+
+Limite de taxa:1 requisição/segundo
+Parâmetros de consulta
+símbolo
+obrigatório
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL)
+
+resolução
+obrigatório
+corda
+1m, 15m, 1h, 3h, 1d, 1s, 1M (para meses)
+
+para
+obrigatório
+inteiro
+Timestamp Unix (UTC) da barra necessária mais à direita, incluindo o horário. Pode ser um horário futuro. Nesse caso, a barra necessária mais à direita é a barra mais recente disponível.
+
+de	
+inteiro
+Timestamp Unix (UTC) da barra obrigatória mais à esquerda
+
+contagem regressiva	
+inteiro
+Número de barras (prioridade maior que "de") começando com "até". Se a contagem regressiva estiver definida, "de" será ignorado.
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+c	
+Matriz de strings
+Preço de fechamento (última negociação) no intervalo definido.
+
+h	
+Matriz de strings
+Preço mais alto durante o intervalo do balde
+
+l	
+Matriz de strings
+Preço mais baixo durante o intervalo do balde
+
+o	
+Matriz de strings
+Preço de abertura (primeira negociação) no intervalo do bucket
+
+t	
+Matriz de números inteiros
+Hora de início do bucket (UTC)
+
+v	
+Matriz de strings
+Volume de atividade de negociação durante o intervalo do período
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"c": [
+"500.00000000",
+"1000.00000000"
+],
+"h": [
+"1000.00000000",
+"1000.00000000"
+],
+"l": [
+"500.00000000",
+"300.00000000"
+],
+"o": [
+"1000.00000000",
+"300.00000000"
+],
+"t": [
+1652119200,
+1652187600
+],
+"v": [
+"4.00000000",
+"2.00000000"
+]
+}
+Símbolos de lista
+
+pegar
+/símbolos
+Obtenha uma lista de todos os instrumentos.
+
+Limite de taxa:1 requisição/segundo
+Parâmetros de consulta
+símbolos	
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL, LTC-BRL)
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+moeda base	
+Matriz de strings
+Base do símbolo
+
+moeda	
+Matriz de strings
+Citação do símbolo
+
+depósito mínimo	
+Matriz de strings
+Valor mínimo para depósito
+
+descrição	
+Matriz de strings
+Descrição de um símbolo. Será exibida na legenda do gráfico para esse símbolo.
+
+listado em bolsa	
+Matriz de booleanos
+Se estiver listado na bolsa
+
+negociado em bolsa	
+Matriz de booleanos
+Este símbolo pode ser negociado.
+
+movimento mínimo	
+Matriz de strings
+Diferença mínima de preço entre duas ordens consecutivas no livro de ordens.
+
+escala de preços	
+Conjunto de números
+Número de casas decimais permitidas para o preço do símbolo. É apresentado em forma de escala. Exemplo: 1000significa 3 casas decimais.
+
+sessão-regular	
+Matriz de strings
+Sessão em que você pode negociar este símbolo.
+
+símbolo	
+Matriz de strings
+Este é o nome do símbolo. (Base - Citação)
+
+fuso horário	
+Matriz de strings
+Fuso horário em que o símbolo está sendo negociado.
+
+tipo	
+Matriz de strings
+Tipo de símbolo
+
+Enum:CRYPTO FAN_TOKEN DIGITAL_ASSET UTILITY_TOKEN DEFI
+
+saque mínimo	
+Matriz de strings
+Valor mínimo para saque
+
+taxa de saque	
+Matriz de strings
+Taxa de saque no Mercado Bitcoin
+
+preço mínimo	
+Matriz de strings
+Preço mínimo para efetuar o pedido
+
+preço máximo	
+Matriz de strings
+Preço máximo para efetuar o pedido
+
+volume mínimo	
+Matriz de strings
+Quantidade mínima para efetuar o pedido
+
+volume máximo	
+Matriz de strings
+Volume máximo para fazer um pedido
+
+custo mínimo	
+Matriz de strings
+Custo mínimo para efetuar um pedido
+
+custo máximo	
+Matriz de strings
+Custo máximo para efetuar um pedido
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"base-currency": [
+"BTC"
+],
+"currency": [
+"BRL"
+],
+"deposit-minimum": [
+"0.00001"
+],
+"description": [
+"Bitcoin"
+],
+"exchange-listed": [
+true
+],
+"exchange-traded": [
+true
+],
+"minmovement": [
+"0.00000001"
+],
+"pricescale": [
+100000000
+],
+"session-regular": [
+"24x7"
+],
+"symbol": [
+"BTC-BRL"
+],
+"timezone": [
+"America/Sao_Paulo"
+],
+"type": [
+"CRYPTO"
+],
+"withdraw-minimum": [
+"0.0003"
+],
+"withdrawal-fee": [
+"0.0002"
+],
+"min-price": [
+"230000.00000000"
+],
+"max-price": [
+"1571759.96784993"
+],
+"min-volume": [
+"0.00000150"
+],
+"max-volume": [
+"8.46076128"
+],
+"min-cost": [
+"0.90000000"
+],
+"max-cost": [
+"1000000.00000000"
+]
+}
+Lista de ações
+
+pegar
+/tickers
+Obtenha os preços atuais do instrumento.
+
+Limite de taxa:1 requisição/segundo
+Parâmetros de consulta
+símbolos
+obrigatório
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL, LTC-BRL)
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+Variedade ( )
+comprar	
+corda
+O último preço de compra.
+
+data	
+inteiro
+Data da última atualização em nanossegundos.
+
+alto	
+corda
+O preço mais alto
+
+durar	
+corda
+O último preço.
+
+baixo	
+corda
+O preço mais baixo.
+
+abrir	
+corda
+O primeiro preço.
+
+par	
+corda
+Nome do par. É igual ao solicitado.
+
+vender	
+corda
+O último preço de venda.
+
+vol	
+corda
+O volume total.
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+[
+{
+"buy": "160.00000005",
+"date": 1636107279,
+"high": "145.00000001",
+"last": "144.07000004",
+"low": "143.00000002",
+"open": "143.00000007",
+"pair": "BTC-BRL",
+"sell": "145.00000006",
+"vol": "84.00100003"
+}
+]
+Listar redes a partir de ativos
+
+pegar
+/{ativo}/redes
+Recupera as redes associadas a um ativo específico (redes disponíveis para retirada). Observe que ativos em status de pré-listagem ou deslistados não fornecem informações de rede.
+
+Limite de taxa:1 requisição/segundo
+Parâmetros do caminho
+ativo
+obrigatório
+corda
+Ativo de instrumento na forma BASE (ex: BTC)
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+Variedade ( )
+moeda	
+corda
+Criptomoedas, por exemplo, BTC, XLM, ETH.
+
+rede	
+corda
+Rede de retirada
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+[
+{
+"coin": "XLM",
+"network": "stellar"
+}
+]
+Conta
+Listar contas
+
+pegar
+/contas
+Obtenha uma lista das contas pertencentes ao usuário. Normalmente, o MercadoBitcoin funciona com apenas uma conta padrão.
+
+Autorizações:
+Portador
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+Variedade ( )
+moeda	
+corda
+Moeda da conta.
+
+sinal de moeda	
+corda
+Assinatura da conta.
+
+eu ia	
+corda
+Identificador da conta (accountId)
+
+nome	
+corda
+Nome da conta.
+
+tipo	
+corda
+Tipo de conta.
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+[
+{
+"currency": "BRL",
+"currencySign": "R$",
+"id": "a322205ace882ef800553118e5000066",
+"name": "Mercado Bitcoin",
+"type": "live"
+}
+]
+Transferência interna
+
+publicar
+/contas/{idDaConta}/{símbolo}/transferências/internas
+Transferir saldo entre contas.
+
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+símbolo
+obrigatório
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL)
+
+Esquema do corpo da requisição: application/json
+Solicitar
+
+quantia	
+corda
+ID da conta do destinatário	
+corda
+id_da_transação	
+corda
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+id_de_transferência	
+corda
+Solicitar amostras
+Carga útil
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"amount": "string",
+"recipient_account_id": "string",
+"transaction_id": "string"
+}
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"transfer_id": "string"
+}
+Lista de saldos
+
+pegar
+/contas/{idDaConta}/saldos
+Obtenha saldos para todos os mercados, incluindo moedas fiduciárias, para uma conta.
+
+Limite de taxa:3 solicitações/seg
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+Variedade ( )
+disponível	
+corda
+Valor disponível
+
+em espera	
+corda
+Saldo retido relacionado a ordens em aberto
+
+símbolo	
+corda
+Símbolo.
+
+total	
+corda
+Saldo total (disponível + em espera)
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+[
+{
+"available": "1000.00000050",
+"on_hold": "300.00000300",
+"symbol": "BRL",
+"total": "1300.00000350"
+}
+]
+Obtenha o nível
+
+pegar
+/contas/{idDaConta}/nível
+Obtenha o imposto por níveis.
+
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+Variedade ( )
+nível	
+corda
+É o nível de tributação da conta.
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+[
+{
+"tier": "13"
+}
+]
+Obtenha as taxas de negociação.
+
+pegar
+/contas/{idDaConta}/{símbolo}/taxas
+Obtenha as taxas de negociação para cada símbolo.
+
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+símbolo
+obrigatório
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL)
+Exemplo: símbolo=BTC-BRL
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+base	
+corda
+Base do mercado
+
+citar	
+corda
+Cotação do mercado
+
+taxa_do_fabricante	
+corda
+Sua taxa de criador do mercado
+
+taxa_do_tomador	
+corda
+Sua taxa de taker do mercado
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"base": "BTC",
+"quote": "BRL",
+"maker_fee": "0.00300000",
+"taker_fee": "0.00700000"
+}
+Lista de Cargos
+
+pegar
+/contas/{idDaConta}/posições
+Obtenha posições em aberto (ordens em aberto) para uma conta.
+
+Limite de taxa:1 requisição/segundo
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+Parâmetros de consulta
+símbolos	
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL, LTC-BRL)
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+Variedade ( )
+preço médio	
+número
+Preço médio simples das operações de posição.
+
+categoria	
+corda
+Tipo de pedidos
+
+Tipo	Descrição
+limite	ordem limitada
+somente postagem	pedido somente por correio
+limite de parada	ordem stoplimit
+eu ia	
+corda
+Identificador único do pedido (orderId)
+
+instrumento	
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: "BTC-BRL").
+
+quantidade	
+corda
+Quantidade (volume) do pedido
+
+lado	
+corda
+Lado dos pedidos
+
+Lado	Descrição
+comprar	ordem de compra
+vender	pedido de vendas
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+[
+{
+"avgPrice": 380,
+"category": "limit",
+"id": "27",
+"instrument": "BTC-BRL",
+"qty": "0.001",
+"side": "buy"
+}
+]
+Carteira
+Criar uma conta
+
+publicar
+/contas
+Crie uma nova conta para negociar.
+
+Autorizações:
+Portador
+Esquema do corpo da requisição: application/json
+Solicitar
+
+nome	
+corda
+É o nome da conta. Deve ter pelo menos 3 caracteres.
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+id_da_conta	
+corda
+nome	
+corda
+Solicitar amostras
+Carga útil
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"name": "string"
+}
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"account_id": "string",
+"name": "string"
+}
+Lista de depósitos
+
+pegar
+/contas/{idDaConta}/carteira/{símbolo}/depósitos
+Liste os depósitos feitos por um usuário para um determinado símbolo. Depósitos em moeda fiduciária não incluídos.
+
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+símbolo
+obrigatório
+corda
+Ativo em forma de instrumento financeiro no formato BASE (ex: BTC)
+
+Parâmetros de consulta
+limite	
+corda
+Limite de resultados. Máximo 10.
+
+página	
+corda
+Paginação de depósitos
+
+de	
+corda
+Timestamp Unix (UTC) para a data e hora a partir das quais você deseja listar os depósitos.
+
+para	
+corda
+Timestamp Unix (UTC) para a data e hora até onde você deseja listar os depósitos.
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+Variedade ( )
+endereço	
+corda
+Endereço do depósito
+
+etiqueta_de_endereço	
+corda
+Identificador de endereço secundário para criptomoedas como o XRP.
+
+quantia	
+corda
+Valor do depósito
+
+moeda	
+corda
+Moeda de depósito
+
+confirmarHorários	
+corda
+Confirmações de depósito X / Y, X = Atual, Y = Necessário (Para estas moedas: "BRL", "BTC", "LTC", "BCH", "XRP", "ETH", o valor atual não é exibido)
+
+criadoEm	
+número
+Criado no momento do depósito
+
+rede	
+corda
+Rede de depósito
+
+origem	
+Matriz de strings
+Lista de endereços de remetentes
+
+status	
+corda
+Situação do depósito
+
+id_da_transação	
+corda
+ID da transação da operação na blockchain
+
+tipo de transferência	
+corda
+Tipo de transferência: interna ou externa
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+[
+{
+"address": "nrM1Ke8UsuFktMsmKgfXvqZH2gTLkZxtTG",
+"address_tag": 101742499,
+"amount": 2.5,
+"coin": "XLM",
+"confirmTimes": "12 / 12",
+"createdAt": 646415100,
+"network": "stellar",
+"origin": [
+"klm3el7SusKftMSMkxfVvQZh5nTzkxTtPQ"
+],
+"status": 1,
+"transaction_id": "e10e3ea123e99a4ec3999ca5ac2a57e23468e994e1b4tt324fe028bbf83548e577",
+"transferType": "external"
+}
+]
+Obtenha o endereço para depósito.
+
+pegar
+/contas/{idDaConta}/carteira/{símbolo}/depósitos/endereços
+Obtenha os endereços de depósito (entrada na carteira) e/ou a etiqueta/nota. Os depósitos estão disponíveis apenas para a carteira principal ao usar a função multicarteira.
+
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+símbolo
+obrigatório
+corda
+Ativo em forma de instrumento financeiro no formato BASE (ex: BTC)
+
+Parâmetros de consulta
+rede	
+corda
+Enum : "estelar" "ethereum"
+Rede de ativos (para ativos com mais de uma rede), ignorada se o ativo estiver presente em apenas uma rede.
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+configuração	
+objeto
+Configuração de depósito extra de ativos
+
+endereços	
+Array de objetos ( share.Addresses )
+Conjunto de endereços
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"config": {
+"contract_address": "0x7Fc66500c84A76Ad7e9c93437bFc5Ac33E2DDaE9"
+},
+"addresses": [
+{
+"hash": "string",
+"extra": {},
+"qrcode": {}
+}
+]
+}
+Lista de depósitos em moeda fiduciária
+
+pegar
+/contas/{idDaConta}/carteira/fiat/{símbolo}/depósitos
+Listar os depósitos em moeda fiduciária feitos por um usuário para um determinado símbolo. Somente BRL é aceito.
+
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+símbolo
+obrigatório
+corda
+Ativo do instrumento na forma BASE (ex: BRL)
+
+Parâmetros de consulta
+limite	
+corda
+Limite de resultados. Máximo 50. Padrão 10.
+
+página	
+corda
+Paginação dos depósitos. Começa em 1.
+
+de	
+corda
+Timestamp Unix (UTC) da data e hora a partir das quais você deseja listar os depósitos. Filtre pelo campo created_at.
+
+para	
+corda
+Timestamp Unix (UTC) para a data e hora até onde você deseja listar os depósitos. Filtre pelo campo created_at.
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+Variedade ( )
+eu ia	
+inteiro
+Identificador de depósito em moeda fiduciária.
+
+quantia	
+corda
+Valor do depósito
+
+moeda	
+corda
+Moeda de depósito
+
+status	
+corda
+Situação do depósito
+
+tipo de transferência	
+corda
+Tipo de transferência. (ex: pix)
+
+fonte	
+objeto
+Informações da fonte do depósito em moeda fiduciária
+
+criado_em	
+número
+Carimbo de data/hora Unix de criação
+
+atualizado_em	
+número
+Última atualização (timestamp Unix)
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+[
+{
+"id": 1234,
+"amount": "10.5",
+"coin": "BRL",
+"status": "CREDITED",
+"transferType": "pix",
+"source": {
+"bank_code": "208",
+"bank_name": "BTG Pactual",
+"account_branch": "0001",
+"account_number": "0123432"
+},
+"created_at": 646415100,
+"updated_at": 646415100
+}
+]
+Retirar Moedas
+
+publicar
+/accounts/{accountId}/wallet/{symbol}/withdraw
+Solicitação de transferência de criptomoeda ou Real brasileiro. Portanto, se o campo "moeda" estiver preenchido com "BRL", o saque será feito para a conta bancária informada. Se o campo "moeda" estiver preenchido com uma criptomoeda, o saque será feito para o endereço da carteira informado.
+
+IMPORTANTE: A transferência só é permitida para destinos "confiáveis". A necessidade de marcar um endereço de carteira ou conta bancária como seguro é uma medida de segurança. Para transferências de criptomoedas, também é necessária a aprovação por e-mail. Para marcar um endereço de carteira ou conta bancária como "confiável", você precisa ativar a "Autenticação de Dois Fatores (2FA)" e ter um "PIN de Segurança" . Este recurso está disponível para todos os usuários que possuem uma Chave de Negociação API ativa. Você pode configurar destinos confiáveis ​​em "Cadastro de Endereços" e/ou "Contas Bancárias" .
+
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+símbolo
+obrigatório
+corda
+Criptomoeda ou moeda fiduciária, por exemplo, BTC, BRL, ETH.
+
+Esquema do corpo da requisição: application/json
+Solicitar
+
+referência_da_conta	
+inteiro
+Se o seu saque for em moeda fiduciária, informe o ID da sua conta bancária.
+
+endereço	
+corda
+Se o seu saque for em criptomoedas, informe o endereço da sua carteira de criptomoedas.
+
+descrição	
+corda
+Descrição da desistência. (Máximo de 30 caracteres)
+
+tag_de_destino	
+corda
+Etiqueta de endereço de destino ou MEMO, se necessário.
+
+rede	
+corda
+Retirada pela rede. Este parâmetro é obrigatório para criptomoedas com múltiplas redes; caso contrário, deve estar vazio. Verifique aqui as redes disponíveis para uma criptomoeda específica.
+
+quantidade	
+corda
+Quantidade para saque.
+
+taxa_de_transação	
+corda
+Se o seu saque for em criptomoedas, informe a taxa de pagamento. Consulte aqui os valores corretos.
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+conta	
+corda
+Conta de saque (se a moeda for fiduciária).
+
+endereço	
+corda
+Endereço para saque (se a moeda for criptomoeda).
+
+moeda	
+corda
+Criptomoeda ou moeda fiduciária, por exemplo, BTC, BRL, ETH.
+
+criado_em	
+corda
+Criado no momento da transação
+
+descrição	
+corda
+Descrição da retirada.
+
+tag_de_destino	
+corda
+Destino do saque
+
+taxa	
+corda
+Taxa de saque
+
+eu ia	
+número
+ID da transação de saque
+
+quantidade_líquida	
+corda
+Quantidade líquida para saque.
+
+rede	
+corda
+Rede de retirada
+
+quantidade	
+corda
+Quantidade para saque.
+
+status	
+inteiro
+Estado do saque
+
+Status	Descrição
+1	abrir
+2	feito
+3	cancelado
+tx	
+corda
+Transação de moeda
+
+atualizado_em	
+corda
+Atualizado no momento da transação
+
+Solicitar amostras
+Carga útil
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"account_ref": 1,
+"address": "kasjdhaiucghajn1ekjhqwdkd",
+"description": "description example",
+"destination_tag": "string",
+"network": "stellar",
+"quantity": "2.5",
+"tx_fee": "2"
+}
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"account": "3",
+"address": "bc1qs62xef6x0tyxsz87fya6le7htc6q5wayhqdzen",
+"coin": "BTC",
+"created_at": "1636047578",
+"description": "description example",
+"destination_tag": "100000044",
+"fee": "0.001",
+"id": 1,
+"net_quantity": "1",
+"network": "bitcoin",
+"quantity": "2",
+"status": 1,
+"tx": "0.001",
+"updated_at": "1636047578"
+}
+Listar Sacar Moedas
+
+pegar
+/accounts/{accountId}/wallet/{symbol}/withdraw
+A lista de saques é feita por moeda.
+
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+símbolo
+obrigatório
+corda
+Símbolo do instrumento na forma BASE ou QUOTE
+
+Parâmetros de consulta
+página	
+inteiro
+Paginação de desistências
+
+tamanho_da_página	
+inteiro
+Tamanho da paginação de saques (máximo 50)
+
+de	
+inteiro
+Timestamp Unix (UTC) do saque necessário
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+Variedade ( )
+conta	
+corda
+Conta de saque (se a moeda for fiduciária).
+
+endereço	
+corda
+Endereço para saque (se a moeda for criptomoeda).
+
+moeda	
+corda
+Criptomoeda ou moeda fiduciária, por exemplo, BTC, BRL, ETH.
+
+criado_em	
+corda
+Criado no momento da transação
+
+descrição	
+corda
+Descrição da retirada.
+
+tag_de_destino	
+corda
+Destino do saque
+
+taxa	
+corda
+Taxa de saque
+
+eu ia	
+número
+ID da transação de saque
+
+quantidade_líquida	
+corda
+Quantidade líquida para saque.
+
+rede	
+corda
+Rede de retirada
+
+quantidade	
+corda
+Quantidade para saque.
+
+status	
+inteiro
+Estado do saque
+
+Status	Descrição
+1	abrir
+2	feito
+3	cancelado
+tx	
+corda
+Transação de moeda
+
+atualizado_em	
+corda
+Atualizado no momento da transação
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+[
+{
+"account": "3",
+"address": "bc1qs62xef6x0tyxsz87fya6le7htc6q5wayhqdzen",
+"coin": "BTC",
+"created_at": "1636047578",
+"description": "description example",
+"destination_tag": "100000044",
+"fee": "0.001",
+"id": 1,
+"net_quantity": "1",
+"network": "bitcoin",
+"quantity": "2",
+"status": 1,
+"tx": "0.001",
+"updated_at": "1636047578"
+}
+]
+Obtenha o saque de moedas
+
+pegar
+/accounts/{accountId}/wallet/{symbol}/withdraw/{withdrawId}
+Faça saques por moeda e identificação.
+
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+símbolo
+obrigatório
+corda
+Símbolo do instrumento na forma BASE ou QUOTE
+
+ID de retirada
+obrigatório
+corda
+Extrair identificador para encontrar
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+conta	
+corda
+Conta de saque (se a moeda for fiduciária).
+
+endereço	
+corda
+Endereço para saque (se a moeda for criptomoeda).
+
+moeda	
+corda
+Criptomoeda ou moeda fiduciária, por exemplo, BTC, BRL, ETH.
+
+criado_em	
+corda
+Criado no momento da transação
+
+descrição	
+corda
+Descrição da retirada.
+
+tag_de_destino	
+corda
+Destino do saque
+
+taxa	
+corda
+Taxa de saque
+
+eu ia	
+número
+ID da transação de saque
+
+quantidade_líquida	
+corda
+Quantidade líquida para saque.
+
+rede	
+corda
+Rede de retirada
+
+quantidade	
+corda
+Quantidade para saque.
+
+status	
+inteiro
+Estado do saque
+
+Status	Descrição
+1	abrir
+2	feito
+3	cancelado
+tx	
+corda
+Transação de moeda
+
+atualizado_em	
+corda
+Atualizado no momento da transação
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"account": "3",
+"address": "bc1qs62xef6x0tyxsz87fya6le7htc6q5wayhqdzen",
+"coin": "BTC",
+"created_at": "1636047578",
+"description": "description example",
+"destination_tag": "100000044",
+"fee": "0.001",
+"id": 1,
+"net_quantity": "1",
+"network": "bitcoin",
+"quantity": "2",
+"status": 1,
+"tx": "0.001",
+"updated_at": "1636047578"
+}
+Obtenha os limites de saque
+
+pegar
+/accounts/{accountId}/wallet/withdraw/config/limits
+Consulte os limites de saque em moeda fiduciária e criptomoedas. O limite considera os saques das últimas 24 horas. Se o valor retornado for 0, significa que não é possível sacar o ativo.
+
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+Parâmetros de consulta
+símbolos	
+corda
+Símbolos para filtrar. Ex.: BTC, LTC, SHIB, BRL
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+símbolo	
+corda
+Chaves na forma de símbolos e valores na forma de quantidade
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"BTC": "0.00001000",
+"ETH": "1.00000000"
+}
+Obtenha as configurações de saque de BRL
+
+pegar
+/accounts/{accountId}/wallet/withdraw/config/BRL
+Obtenha as configurações de saque em BRL. As configurações incluem informações sobre limites e taxas.
+
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta.
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+limite_mínimo	
+corda
+Valor mínimo para saque.
+
+limite_de_economia_máximo	
+corda
+Valor máximo de saque em conta poupança.
+
+limite_total	
+corda
+Limite de 24 horas para saque em moeda fiduciária.
+
+limite_usado	
+corda
+Limite de 24 horas para saque em moeda fiduciária.
+
+tarifas	
+Conjunto de objetos ( Taxas )
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"limit_min": "50",
+"saving_limit_max": "5000",
+"total_limit": "50000",
+"used_limit": "5000",
+"fees": [
+{
+"fixed_amount": "0.1",
+"percentual": 2.9
+}
+]
+}
+Lista de endereços de carteiras de criptomoedas para saque
+
+pegar
+/contas/{idDaConta}/carteira/saque/endereços
+Lista de endereços blockchain disponíveis para saques de carteira via API. Os endereços são previamente registrados e confirmados pelo usuário. Para obter essas informações, o endereço da carteira deve estar registrado no processo de Saque Automatizado de Carteira e a solicitação deve ser feita usando o mesmo IP também registrado no processo de Saque Automatizado de Carteira.
+
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+Variedade ( )
+ativo	
+corda
+Ativo do instrumento selecionado (igual ao solicitado)
+
+endereço	
+corda
+Endereço da carteira de criptomoedas.
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+[
+{
+"asset": "BTC",
+"address": "bc1qs62xef6x0tyxsz87fya6le7htc6q5wayhqdzen"
+}
+]
+Lista de contas bancárias para saque
+
+pegar
+/contas/{idDaConta}/carteira/saque/contas-bancárias
+Lista de contas bancárias disponíveis para saques via API
+
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+Variedade ( )
+referência_da_conta	
+inteiro
+O número da conta bancária foi informado para o saque em moeda fiduciária.
+
+código_banco	
+corda
+Código/número do banco.
+
+nome_do_banco	
+corda
+Nome do banco.
+
+nome_do_destinatário	
+corda
+Nome da entidade destinatária do saque.
+
+ID_fiscal_do_destinatário	
+corda
+Número de identificação fiscal da entidade destinatária do saque.
+
+agência_da_conta	
+corda
+Agência bancária.
+
+número de conta	
+corda
+Número de conta.
+
+tipo_de_conta	
+corda
+Tipo de conta. Pode ser conta corrente ou conta poupança.
+
+titular da conta	
+corda
+Titular de conta conjunta.
+
+conta conjunta	
+booleano
+Indica se é uma conta conjunta.
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+[
+{
+"account_ref": 1,
+"bank_code": "208",
+"bank_name": "BTG Pactual",
+"recipient_name": "Mercado Bitcoin",
+"recipient_tax_id": "18.213.434.0001/35",
+"account_branch": "0001",
+"account_number": "0123432",
+"account_type": "CHECKING",
+"account_holder": "",
+"joint_account": false
+}
+]
+Negociação
+Lista de pedidos
+
+pegar
+/contas/{idDaConta}/{símbolo}/pedidos
+Liste as ordens de um mercado específico (da mais recente para a mais antiga).
+
+Limite de taxa:10 solicitações/segundo
+Autorizações:
+Portador
+Parâmetros do caminho
+símbolo
+obrigatório
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL)
+
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+Parâmetros de consulta
+tem_execuções	
+corda
+Filtrar por ordens com ou sem execução.
+Exemplo: has_executions=true
+
+lado	
+corda
+Ordem do lado a ser filtrado
+Enum: buyousell
+
+status	
+corda
+Enumeração do status do pedido
+: created, working, cancelled,filled
+
+id_de	
+corda
+Filtrar pedidos a partir do ID do pedido inserido.
+Exemplo: id_from=5
+
+id_para	
+corda
+Filtrar pedidos até o ID do pedido inserido.
+Exemplo: id_to=12
+
+criado_em_de	
+corda
+Filtrar pedidos criados a partir do carimbo de data/hora (UTC) inserido.
+Exemplo: created_at_from=1633538771
+
+criado_em_para	
+corda
+Filtrar pedidos criados até o carimbo de data/hora (UTC) inserido.
+Exemplo: created_at_to=1633539132
+
+executado_em_de	
+corda
+Filtrar ordens executadas a partir do carimbo de data/hora (UTC) inserido.
+Exemplo: executed_at_from=1633538771
+
+executado_em_para	
+corda
+Filtrar ordens executadas até o carimbo de data/hora (UTC) inserido.
+Exemplo: executed_at_to=1633539132
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+Variedade ( )
+preço médio	
+número
+Preço médio simples. Para ordens stop-limit sem ordem limite acionada, o valor exibido será 0.00000000.
+
+custo	
+número
+Custo utilizado no momento da compra (sem considerar a aplicação de taxas)
+
+criado_em	
+número
+Data e hora de criação do pedido (UTC)
+
+execuções	
+Matriz de objetos ( Execução )
+Transações de ordens executadas
+
+ID externo	
+corda
+Identificador externo definido pelo cliente.
+
+taxa	
+corda
+Volume cobrado por aplicação de taxa
+
+quantidade preenchida	
+corda
+Quantidade executada. Para ordens stoplimit sem ordem limite acionada, o valor exibido será 0.00000000.
+
+eu ia	
+corda
+Identificador único do pedido.
+
+instrumento	
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL)
+
+preço limite	
+número
+Preço limite utilizado ao criar a ordem limite (sem considerar a aplicação de taxas).
+
+quantidade	
+corda
+Volume utilizado no momento da compra (sem considerar a aplicação de taxas)
+
+lado	
+corda
+Constantes de string para descrever um lado de pedido
+
+Enum:buy sell
+
+Lado	Descrição
+comprar	ordem de compra
+vender	pedido de vendas
+status	
+corda
+Constantes de string para descrever o status de um pedido.
+
+Enum:created working cancelled filled
+
+Status	Descrição
+criado	O pedido foi criado e está aguardando processamento.
+trabalhando	O pedido foi criado, mas ainda não foi totalmente executado.
+cancelado	O pedido foi cancelado.
+preenchido	A ordem foi totalmente executada.
+stopPrice	
+número
+O gatilho de preço de stop é usado ao inserir uma ordem stop limit.
+
+triggerOrderId	
+corda
+O ID da ordem limite é criado quando o preço de stop é atingido.
+
+tipo	
+corda
+Constantes de string para descrever um tipo de pedido
+
+Enum: market, limit, stoplimitepost-only
+
+Tipo	Descrição
+mercado	ordem de mercado
+limite	ordem limitada
+limite de parada	ordem stoplimit
+somente postagem	pedido somente por correio
+atualizado_em	
+número
+Data e hora da última atualização do pedido (UTC)
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+[
+{
+"avgPrice": 500,
+"cost": 10000,
+"created_at": 1636047578,
+"executions": [
+{}
+],
+"externalId": "1372183",
+"fee": "0.003",
+"filledQty": "0.001",
+"id": "01HCDAA7YJ68ZJ0FTEPR7DYDS1",
+"instrument": "BTC-BRL",
+"limitPrice": 9997,
+"qty": "0.01000000",
+"side": "buy",
+"status": "filled",
+"stopPrice": 18000,
+"triggerOrderId": "42",
+"type": "limit",
+"updated_at": 1636047578
+}
+]
+Fazer pedido
+
+publicar
+/contas/{idDaConta}/{símbolo}/pedidos
+Fazer um novo pedido.
+
+Limite de taxa:3 solicitações/seg
+Autorizações:
+Portador
+Parâmetros do caminho
+símbolo
+obrigatório
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL)
+
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+Esquema do corpo da requisição: application/json
+Solicitar
+
+assíncrono	
+booleano
+Criar um pedido de forma assíncrona (padrão false)
+
+Se truea resposta do status do pedido puder sercreated
+
+custo	
+número
+Valor monetário cotado a ser gasto (usado apenas para pedidos com tipo markete lado especificados buy)
+
+ID externo	
+corda
+ID do pedido personalizado externo
+
+preço limite	
+número
+Preço limite por moeda base (usado apenas para ordens do tipo limit, post-onlyou stoplimit)
+
+quantidade	
+corda
+Quantidade (volume) do pedido. Obrigatório apenas se o custo não estiver definido.
+
+lado	
+corda
+Constantes de string para descrever um lado de pedido
+
+Enum:buy sell
+
+Lado	Descrição
+comprar	ordem de compra
+vender	pedido de vendas
+stopPrice	
+número
+Preço que aciona a criação de uma ordem limite (usado apenas para ordens do tipo stoplimit)
+
+tipo	
+corda
+Constantes de string para descrever um tipo de pedido
+
+Enum: market, limit, stoplimitepost-only
+
+Tipo	Descrição
+mercado	ordem de mercado
+limite	ordem limitada
+limite de parada	ordem stoplimit
+somente postagem	pedido somente por correio
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+ID do pedido	
+corda
+Identificador de pedido alfanumérico exclusivo
+
+Solicitar amostras
+Carga útil
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"async": true,
+"cost": 100,
+"externalId": "134872873",
+"limitPrice": 9997,
+"qty": "0.001",
+"side": "buy",
+"stopPrice": 1000,
+"type": "limit"
+}
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"orderId": "01H50SZYF0WZQY8Q3NCJ2HGD8G"
+}
+Cancelar pedido
+
+excluir
+/contas/{idDaConta}/{símbolo}/pedidos/{idDoPedido}
+Cancelar um pedido existente.
+
+Limite de taxa:3 solicitações/seg
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+símbolo
+obrigatório
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL)
+
+ID do pedido
+obrigatório
+corda
+Identificador único do pedido
+
+Parâmetros de consulta
+assíncrono	
+booleano
+Cancelar um pedido de forma assíncrona (padrão true)
+
+Se falsea resposta do status do pedido for consultada até que sejacancelled
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+status	
+corda
+Se a opção asyncestiver selecionada, trueseu pedido poderá ou não ser cancelado. Caso contrário, você receberá a seguinte mensagem.
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"status": "queued_to_cancel"
+}
+Receba pedidos
+
+pegar
+/contas/{idDaConta}/{símbolo}/pedidos/{idDoPedido}
+Obtenha um pedido exclusivo por identificador.
+
+Limite de taxa:1 requisição/segundo
+Autorizações:
+Portador
+Parâmetros do caminho
+símbolo
+obrigatório
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL)
+
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+ID do pedido
+obrigatório
+corda
+Identificador único do pedido
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+preço médio	
+número
+Preço médio simples. Para ordens stop-limit sem ordem limite acionada, o valor exibido será 0.00000000.
+
+custo	
+número
+Custo utilizado no momento da compra (sem considerar a aplicação de taxas)
+
+criado_em	
+número
+Data e hora de criação do pedido (UTC)
+
+execuções	
+Matriz de objetos ( Execução )
+Transações de ordens executadas
+
+ID externo	
+corda
+Identificador externo definido pelo cliente.
+
+taxa	
+corda
+Volume cobrado por aplicação de taxa
+
+quantidade preenchida	
+corda
+Quantidade executada. Para ordens stoplimit sem ordem limite acionada, o valor exibido será 0.00000000.
+
+eu ia	
+corda
+Identificador único do pedido.
+
+instrumento	
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL)
+
+preço limite	
+número
+Preço limite utilizado ao criar a ordem limite (sem considerar a aplicação de taxas).
+
+quantidade	
+corda
+Volume utilizado no momento da compra (sem considerar a aplicação de taxas)
+
+lado	
+corda
+Constantes de string para descrever um lado de pedido
+
+Enum:buy sell
+
+Lado	Descrição
+comprar	ordem de compra
+vender	pedido de vendas
+status	
+corda
+Constantes de string para descrever o status de um pedido.
+
+Enum:created working cancelled filled
+
+Status	Descrição
+criado	O pedido foi criado e está aguardando processamento.
+trabalhando	O pedido foi criado, mas ainda não foi totalmente executado.
+cancelado	O pedido foi cancelado.
+preenchido	A ordem foi totalmente executada.
+stopPrice	
+número
+O gatilho de preço de stop é usado ao inserir uma ordem stop limit.
+
+triggerOrderId	
+corda
+O ID da ordem limite é criado quando o preço de stop é atingido.
+
+tipo	
+corda
+Constantes de string para descrever um tipo de pedido
+
+Enum: market, limit, stoplimitepost-only
+
+Tipo	Descrição
+mercado	ordem de mercado
+limite	ordem limitada
+limite de parada	ordem stoplimit
+somente postagem	pedido somente por correio
+atualizado_em	
+número
+Data e hora da última atualização do pedido (UTC)
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"avgPrice": 500,
+"cost": 10000,
+"created_at": 1636047578,
+"executions": [
+{
+"executed_at": 1634731027,
+"fee_rate": "0.70000000",
+"id": "16",
+"instrument": "BTC-BRL",
+"price": 500,
+"qty": "0.001",
+"side": "buy",
+"liquidity": "maker"
+}
+],
+"externalId": "1372183",
+"fee": "0.003",
+"filledQty": "0.001",
+"id": "01HCDAA7YJ68ZJ0FTEPR7DYDS1",
+"instrument": "BTC-BRL",
+"limitPrice": 9997,
+"qty": "0.01000000",
+"side": "buy",
+"status": "filled",
+"stopPrice": 18000,
+"triggerOrderId": "42",
+"type": "limit",
+"updated_at": 1636047578
+}
+Cancelar todos os pedidos em aberto
+
+excluir
+/contas/{id_da_conta}/cancelar_todos_os_pedidos_em_aberto
+Cancelar todos os pedidos em aberto da conta.
+
+Limite de taxa:1 requisição/min
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+Parâmetros de consulta
+tem_execuções	
+booleano
+Filtrar por ordens com ou sem execução
+
+símbolo	
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL)
+Exemplo: símbolo=BTC-BRL
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+criptomoedas	
+corda
+Símbolo criptográfico
+
+fiat	
+corda
+Símbolo da Fiat
+
+id_do_pedido	
+corda
+Identificador único do pedido
+
+tipo_de_pedido	
+corda
+Constantes de string para descrever um tipo de pedido
+
+Enum: limit, stoplimitepost-only
+
+Tipo	Descrição
+limite	ordem limitada
+limite de parada	ordem stoplimit
+somente postagem	pedido somente por correio
+lado	
+corda
+Constantes de string para descrever um lado de pedido
+
+Enum: BIDeASK
+
+Lado	Descrição
+OFERTA	ordem de compra
+PERGUNTAR	ordem de venda
+status	
+corda
+Status da solicitação (não status do pedido)
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"crypto": "BTC",
+"fiat": "BRL",
+"order_id": "27",
+"order_type": "limit",
+"side": "BID",
+"status": "queued_to_cancel"
+}
+Liste todos os pedidos
+
+pegar
+/contas/{idDaConta}/pedidos
+Liste as ordens de todos os mercados (da mais recente para a mais antiga).
+
+Limite de taxa:3 solicitações/seg
+Autorizações:
+Portador
+Parâmetros do caminho
+ID da conta
+obrigatório
+corda
+Identificador da conta. Obtido da Lista de Contas.
+
+Parâmetros de consulta
+tem_execuções	
+corda
+Filtrar por ordens com ou sem execução.
+Exemplo: has_executions=true
+
+símbolo	
+corda
+Símbolo do instrumento no formato BASE-QUOTE (ex: BTC-BRL)
+Exemplo: símbolo=BTC-BRL
+
+status	
+corda
+Exemplo de status do pedido
+: status=created,working,cancelled,filled
+
+tamanho	
+corda
+Tamanho da quantidade de pedidos a serem encontrados.
+Exemplo: tamanho =1
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+Unid	
+Conjunto de objetos ( Pedidos )
+Itens. Lista de pedidos
+
+Amostras de resposta
+200
+Tipo de conteúdo
+aplicativo/json
+
+Cópia
+Expandir tudoRecolher tudo
+{
+"items": [
+{
+"created_at": 1636047578,
+"filledQty": "0.001",
+"id": "01HCDAA7YJ68ZJ0FTEPR7DYDS1",
+"instrument": "BTC-BRL",
+"limitPrice": 9997,
+"qty": "0.001",
+"side": "buy",
+"status": "filled",
+"stopPrice": 18000,
+"triggerOrderId": "42",
+"type": "limit",
+"updated_at": 1636047578,
+"external_id": "external-id-informed-by-user"
+}
+]
+}
+Autorizar
+Autorizar o usuário a acessar o seguinte padrão OAuth2 (fluxo client_credentials).
+
+publicar
+/oauth2/token
+Autenticação por ClientId e ClientSecret.
+
+Esquema do corpo da requisição: application/x-www-form-urlencoded
+tipo_de_concessão
+obrigatório
+corda
+Deve ser sempre:client_credentials
+
+escopo
+obrigatório
+corda
+Por agora, deve ser:global
+
+id_do_cliente
+obrigatório
+corda
+ID do cliente de credenciais
+
+segredo_do_cliente
+obrigatório
+corda
+Segredo do cliente de credenciais
+
+Respostas
+200 Resposta
+Esquema de resposta: application/json
+token_de_acesso	
+corda
+O token de acesso funciona como um ID de sessão que o aplicativo usa para fazer solicitações. Esse token deve ser protegido como se fossem credenciais de usuário.
+
+expira_em	
+inteiro
+O tempo, em segundos, durante o qual o token permanecerá válido.
+
+escopo	
+corda
+O escopo no qual o token é válido.
+
+tipo_de_token	
+corda
+O tipo de token.
+
+401 Não autorizado
+Esquema de resposta: application/json

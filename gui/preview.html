@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TGR-01 ELITE — Preview</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body::before { content:""; position:fixed; inset:0; background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(59,130,246,0.07) 0%, transparent 60%), radial-gradient(ellipse 60% 50% at 80% 90%, rgba(139,92,246,0.06) 0%, transparent 60%); pointer-events:none; z-index:0; }
+        #sidebar { backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); background: rgba(15,20,35,0.88); }
+        .card { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); background: rgba(15,20,35,0.85); }
+        .monitor-item { backdrop-filter: blur(12px); }
+        .monitor-bar-fill::after { content:""; position:absolute; top:0; right:0; width:20px; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.4)); animation: barShine 2s ease-in-out infinite; }
+        @keyframes barShine { 0%{opacity:0;transform:translateX(-20px)} 50%{opacity:1} 100%{opacity:0;transform:translateX(0)} }
+        .think-card::before { content:""; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(59,130,246,0.4),transparent); }
+        .brand-icon { animation: iconPulse 3s ease-in-out infinite; }
+        @keyframes iconPulse { 0%,100%{box-shadow:0 0 20px rgba(59,130,246,0.35)} 50%{box-shadow:0 0 32px rgba(59,130,246,0.6),0 0 60px rgba(139,92,246,0.2)} }
+        .btn-guidance::before { content:""; position:absolute; top:0; left:-100%; width:100%; height:100%; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.12),transparent); transition:left 0.5s; }
+        .btn-guidance:hover::before { left:100%; }
+        .dashboard-title h2 { background:linear-gradient(135deg,#e8f0ff,#3b82f6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+        .stagger-1{animation:fadeUp 0.5s 0.05s both cubic-bezier(0.34,1.56,0.64,1)} .stagger-2{animation:fadeUp 0.5s 0.12s both cubic-bezier(0.34,1.56,0.64,1)} .stagger-3{animation:fadeUp 0.5s 0.19s both cubic-bezier(0.34,1.56,0.64,1)} .stagger-4{animation:fadeUp 0.5s 0.26s both cubic-bezier(0.34,1.56,0.64,1)} .stagger-5{animation:fadeUp 0.5s 0.33s both cubic-bezier(0.34,1.56,0.64,1)} .stagger-6{animation:fadeUp 0.5s 0.40s both cubic-bezier(0.34,1.56,0.64,1)} .stagger-7{animation:fadeUp 0.5s 0.47s both cubic-bezier(0.34,1.56,0.64,1)} .stagger-8{animation:fadeUp 0.5s 0.54s both cubic-bezier(0.34,1.56,0.64,1)}
+        @keyframes fadeUp { from{opacity:0;transform:translateY(18px) scale(0.97)} to{opacity:1;transform:translateY(0) scale(1)} }
+        #system-logs::after { content:""; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(59,130,246,0.4),transparent); animation:scanLine 3s linear infinite; }
+        @keyframes scanLine { 0%{top:0;opacity:1} 100%{top:100%;opacity:0} }
+        .ai-config-panel::before { content:""; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,#3b82f6,#8b5cf6,transparent); opacity:0.5; }
+        .think-decision { border:1px solid; }
+        .think-decision.buy { border-color:rgba(16,185,129,0.2); box-shadow:0 0 12px rgba(16,185,129,0.15); }
+        .think-decision.sell { border-color:rgba(239,68,68,0.2); box-shadow:0 0 12px rgba(239,68,68,0.15); }
+
+        :root {
+            --primary: #3b82f6;
+            --primary-dim: rgba(59,130,246,0.15);
+            --primary-glow: 0 0 20px rgba(59,130,246,0.35);
+            --accent: #8b5cf6;
+            --success: #10b981;
+            --success-dim: rgba(16,185,129,0.15);
+            --danger: #ef4444;
+            --danger-dim: rgba(239,68,68,0.15);
+            --warning: #f59e0b;
+            --secondary: #64748b;
+            --bg: #080b12;
+            --bg-2: #0d1117;
+            --card-bg: #111827;
+            --card-bg-2: #161d2b;
+            --input-bg: #0d1117;
+            --text: #94a3b8;
+            --text-bold: #f1f5f9;
+            --text-muted: #475569;
+            --border: #1e2d3d;
+            --border-bright: #2d4a6b;
+            --shadow: 0 4px 20px rgba(0,0,0,0.5);
+            --radius: 12px;
+            --radius-sm: 8px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 10px; }
+
+        /* SIDEBAR */
+        #sidebar {
+            width: 340px;
+            min-width: 340px;
+            background: var(--card-bg);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            position: relative;
+        }
+        #sidebar::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0;
+            width: 1px; height: 100%;
+            background: linear-gradient(to bottom, transparent, var(--primary) 30%, var(--accent) 70%, transparent);
+            opacity: 0.3;
+        }
+        .think-header {
+            padding: 18px 20px 16px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .sidebar-brand { display: flex; align-items: center; gap: 10px; }
+        .brand-icon {
+            width: 32px; height: 32px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem;
+            box-shadow: var(--primary-glow);
+        }
+        .brand-text { font-size: 0.95rem; font-weight: 700; color: var(--text-bold); }
+        .brand-sub { font-size: 0.62rem; color: var(--primary); font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; }
+        .model-selector {
+            width: 100%;
+            padding: 10px 36px 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.82rem;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            background: var(--input-bg);
+            color: var(--text-bold);
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%233b82f6' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+        }
+        #think-display {
+            flex-grow: 1;
+            padding: 16px;
+            overflow-y: auto;
+            background: var(--bg-2);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .think-card {
+            padding: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-left: 3px solid var(--primary);
+            border-radius: var(--radius-sm);
+        }
+        .think-title {
+            font-size: 0.7rem; font-weight: 700; color: var(--primary);
+            text-transform: uppercase; letter-spacing: 0.8px;
+            margin-bottom: 8px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .think-time { color: var(--text-muted); font-size: 0.65rem; }
+        .think-content { font-size: 0.82rem; line-height: 1.65; color: var(--text); font-style: italic; }
+        .think-decision {
+            margin-top: 10px;
+            display: inline-flex; align-items: center; gap: 6px;
+            font-weight: 700; font-size: 0.72rem; text-transform: uppercase;
+            padding: 4px 10px; border-radius: 20px;
+        }
+        .think-decision.buy { background: var(--success-dim); color: var(--success); }
+        .think-decision.sell { background: var(--danger-dim); color: var(--danger); }
+        .guidance-area {
+            padding: 16px;
+            border-top: 1px solid var(--border);
+            background: var(--card-bg);
+            display: flex; flex-direction: column; gap: 10px;
+        }
+        .guidance-label { font-size: 0.68rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 1px; }
+        .guidance-textarea {
+            width: 100%; padding: 12px 14px;
+            border: 1px solid var(--border); border-radius: var(--radius-sm);
+            background: var(--input-bg); color: var(--text-muted);
+            font-family: 'Space Grotesk', sans-serif; font-size: 0.82rem;
+            resize: none; height: 64px;
+        }
+        .btn-guidance {
+            width: 100%; padding: 11px;
+            font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;
+            font-family: 'Space Grotesk', sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white; border: none; border-radius: var(--radius-sm); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+
+        /* MAIN */
+        #main-content {
+            flex: 1; display: flex; flex-direction: column;
+            padding: 18px 20px; gap: 14px;
+            overflow-y: auto; background: var(--bg);
+        }
+        .theme-toggle {
+            position: fixed; top: 14px; right: 18px; z-index: 1000;
+            width: 34px; height: 34px; border-radius: 50%;
+            background: var(--card-bg); border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.9rem; cursor: pointer;
+        }
+
+        /* SYSTEM MONITOR */
+        .system-monitor { display: flex; gap: 8px; }
+        .monitor-item {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: var(--radius-sm); padding: 8px 12px;
+            flex: 1;
+        }
+        .monitor-icon { font-size: 0.9rem; opacity: 0.7; }
+        .monitor-info { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+        .monitor-label { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; color: var(--text-muted); }
+        .monitor-val { font-size: 0.82rem; font-weight: 700; font-family: 'JetBrains Mono', monospace; color: var(--primary); }
+        .monitor-bar { height: 3px; background: var(--border); border-radius: 2px; margin-top: 3px; overflow: hidden; }
+        .monitor-bar-fill { height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent)); border-radius: 2px; }
+
+        /* LOGS */
+        .system-logs {
+            background: #060a0f; color: #94a3b8;
+            padding: 12px 14px; border-radius: var(--radius-sm);
+            height: 80px; overflow-y: auto;
+            font-family: 'JetBrains Mono', monospace; font-size: 0.75rem;
+            border: 1px solid var(--border); line-height: 1.6;
+        }
+        .log-time { color: var(--primary); font-weight: 600; }
+        .log-sep { color: var(--text-muted); margin: 0 4px; }
+
+        /* DASHBOARD HEADER */
+        .dashboard-header { display: flex; justify-content: space-between; align-items: center; }
+        .dashboard-title { display: flex; align-items: center; gap: 10px; }
+        .dashboard-title h2 { font-size: 1.1rem; font-weight: 700; color: var(--text-bold); }
+        .live-indicator {
+            display: inline-flex; align-items: center; gap: 5px;
+            color: var(--danger); font-weight: 700; font-size: 0.65rem;
+            text-transform: uppercase; letter-spacing: 1px;
+            background: var(--danger-dim); padding: 3px 8px;
+            border-radius: 20px; border: 1px solid rgba(239,68,68,0.25);
+        }
+        .live-dot {
+            width: 6px; height: 6px; background: var(--danger);
+            border-radius: 50%; animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239,68,68,0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 5px rgba(239,68,68,0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239,68,68,0); }
+        }
+        .header-controls { display: flex; gap: 8px; align-items: center; }
+        select.elite-select {
+            padding: 9px 32px 9px 12px; border: 1px solid var(--primary);
+            border-radius: var(--radius-sm); font-size: 0.82rem;
+            font-family: 'Space Grotesk', sans-serif; font-weight: 600;
+            background: var(--input-bg); color: var(--text-bold);
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%233b82f6' viewBox='0 0 16 16'%3E%3Cpath d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+        .start-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white; border: none; border-radius: var(--radius-sm);
+            font-weight: 700; font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem; cursor: pointer;
+        }
+
+        /* STATS CARDS */
+        .stats-cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+        .card {
+            background: var(--card-bg); padding: 18px 20px;
+            border-radius: var(--radius); border: 1px solid var(--border);
+            position: relative; overflow: hidden;
+            transition: all 0.25s;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .card:hover::before { opacity: 1; }
+        .card:hover { border-color: var(--border-bright); transform: translateY(-2px); box-shadow: var(--shadow); }
+        .card.profit-positive { border-color: rgba(16,185,129,0.4); box-shadow: 0 0 20px rgba(16,185,129,0.2); }
+        .card.profit-positive::before { background: var(--success); opacity: 1; }
+        .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+        .card h3 { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); font-weight: 700; }
+        .card-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; background: var(--primary-dim); }
+        .card .value { font-size: 1.45rem; font-weight: 700; color: var(--text-bold); letter-spacing: -0.5px; font-family: 'JetBrains Mono', monospace; }
+        .card-sub { font-size: 0.68rem; color: var(--text-muted); margin-top: 4px; }
+
+        /* CONFIG PANEL */
+        .config-panel {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 18px 20px;
+            display: flex; gap: 20px; align-items: flex-end;
+        }
+        .config-field { flex: 1; display: flex; flex-direction: column; gap: 6px; }
+        .config-label { font-size: 0.65rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }
+        .config-input {
+            padding: 11px 14px; border: 1px solid var(--border);
+            border-radius: var(--radius-sm); font-weight: 700; font-size: 1.1rem;
+            font-family: 'JetBrains Mono', monospace; color: var(--text-bold);
+            background: var(--input-bg); width: 100%;
+        }
+
+        /* AI CONFIG */
+        .ai-config-panel {
+            background: var(--card-bg); border: 1px solid var(--border);
+            border-radius: var(--radius); padding: 14px 20px;
+            display: flex; align-items: center; gap: 20px;
+        }
+        .ai-config-badge { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .ai-badge-dot {
+            width: 8px; height: 8px; background: var(--primary);
+            border-radius: 50%; box-shadow: var(--primary-glow);
+            animation: pulse-blue 2s infinite;
+        }
+        @keyframes pulse-blue {
+            0% { box-shadow: 0 0 0 0 rgba(59,130,246,0.6); }
+            70% { box-shadow: 0 0 0 6px rgba(59,130,246,0); }
+            100% { box-shadow: 0 0 0 0 rgba(59,130,246,0); }
+        }
+        .ai-badge-label { font-size: 0.72rem; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.8px; }
+        .ai-config-divider { width: 1px; height: 30px; background: var(--border); flex-shrink: 0; }
+        .ai-config-field { display: flex; flex-direction: column; gap: 4px; }
+        .ai-config-label { font-size: 0.62rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.8px; }
+        .ai-config-input {
+            padding: 7px 10px; border: 1px solid var(--border);
+            border-radius: var(--radius-sm); font-size: 0.88rem; font-weight: 700;
+            font-family: 'JetBrains Mono', monospace; color: var(--text-bold);
+            background: var(--input-bg); width: 90px;
+        }
+
+        /* CHART PLACEHOLDER */
+        .chart-container {
+            background: #070b10; border-radius: var(--radius);
+            border: 1px solid var(--border);
+            height: 300px; position: relative;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        .chart-options-btn {
+            position: absolute; top: 12px; right: 12px; z-index: 10;
+            padding: 6px 12px; font-size: 0.72rem; font-weight: 700;
+            background: rgba(13,17,23,0.85); border: 1px solid var(--border-bright);
+            color: var(--text); border-radius: var(--radius-sm); cursor: pointer;
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .chart-inner { width: 100%; height: 100%; position: relative; overflow: hidden; }
+        .chart-grid {
+            position: absolute; inset: 0;
+            background-image:
+                linear-gradient(rgba(30,45,61,0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30,45,61,0.5) 1px, transparent 1px);
+            background-size: 60px 40px;
+        }
+        .chart-candles {
+            position: absolute; bottom: 30px; left: 20px; right: 20px;
+            display: flex; align-items: flex-end; gap: 5px; height: 220px;
+        }
+        .candle { display: flex; flex-direction: column; align-items: center; gap: 0; flex: 1; }
+        .wick { width: 1px; background: currentColor; }
+        .body { width: 70%; border-radius: 2px; }
+        .candle.up { color: #10b981; }
+        .candle.down { color: #ef4444; }
+        .chart-label {
+            position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+            font-size: 0.65rem; color: var(--text-muted); font-family: 'JetBrains Mono', monospace;
+            display: flex; gap: 20px;
+        }
+
+        /* BOTTOM GRID */
+        .bottom-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: 14px; height: 220px; }
+        .scroll-panel {
+            background: var(--card-bg); padding: 18px 20px;
+            border-radius: var(--radius); border: 1px solid var(--border);
+            overflow-y: auto;
+        }
+        .scroll-panel h4 {
+            margin: 0 0 14px 0; padding-bottom: 10px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-bold); font-weight: 700; font-size: 0.82rem;
+            text-transform: uppercase; letter-spacing: 0.8px;
+            display: flex; align-items: center; gap: 6px;
+        }
+        .scroll-panel h4::before {
+            content: ''; width: 3px; height: 12px;
+            background: linear-gradient(to bottom, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+        .decision-item {
+            padding: 10px 12px; border-bottom: 1px solid var(--border);
+            font-size: 0.85rem; display: flex; flex-direction: column; gap: 5px;
+            border-radius: var(--radius-sm);
+        }
+        .decision-row { display: flex; justify-content: space-between; align-items: center; }
+        .decision-tag {
+            padding: 3px 10px; border-radius: 20px;
+            font-size: 0.68rem; font-weight: 800; text-transform: uppercase;
+        }
+        .tag-buy { background: var(--success-dim); color: var(--success); }
+        .tag-sell { background: var(--danger-dim); color: var(--danger); }
+        .tag-hold { background: rgba(245,158,11,0.12); color: var(--warning); }
+        .decision-price { color: var(--text-muted); font-size: 0.72rem; font-family: 'JetBrains Mono', monospace; }
+        .decision-text { color: var(--text-muted); font-size: 0.72rem; font-style: italic; }
+        .asset-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 10px 12px; border-bottom: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+        }
+        .asset-ticker { font-weight: 700; color: var(--primary); font-size: 0.9rem; }
+        .asset-qty { color: var(--text); font-weight: 600; font-family: 'JetBrains Mono', monospace; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+<button class="theme-toggle">🌙</button>
+
+<!-- SIDEBAR -->
+<div id="sidebar">
+    <div class="think-header">
+        <div class="sidebar-brand">
+            <div class="brand-icon">🧠</div>
+            <div>
+                <div class="brand-text">TGR-01 ELITE</div>
+                <div class="brand-sub">Raciocínio da IA</div>
+            </div>
+        </div>
+        <select class="model-selector">
+            <option>deepseek-r1-distill-qwen-14b-q4_k_m.gguf</option>
+        </select>
+    </div>
+
+    <div id="think-display">
+        <div class="think-card">
+            <div class="think-title">
+                <span>🧠 BTC</span>
+                <span class="think-time">14:32:07</span>
+            </div>
+            <div class="think-content">Analisando os dados do Bitcoin nas últimas 48 horas. O RSI está em 62, indicando momentum de alta moderado. O volume nas últimas 4 horas aumentou 18% acima da média. Suporte forte em R$ 580.000. Resistência em R$ 620.000...</div>
+            <div class="think-decision buy">📈 COMPRAR</div>
+        </div>
+        <div class="think-card" style="border-left-color: var(--danger);">
+            <div class="think-title" style="color: var(--danger);">
+                <span>🧠 ETH</span>
+                <span class="think-time">14:28:41</span>
+            </div>
+            <div class="think-content">Ethereum mostra sinais de fraqueza. MACD cruzou abaixo da linha de sinal. Pressão vendedora aumentando. Recomendo reduzir exposição...</div>
+            <div class="think-decision sell">📉 VENDER</div>
+        </div>
+    </div>
+
+    <div class="guidance-area">
+        <div class="guidance-label">💬 Instruções para a IA</div>
+        <textarea class="guidance-textarea" placeholder="Ex: 'Seja mais cauteloso com o Bitcoin'..."></textarea>
+        <button class="btn-guidance">⚡ Enviar Instrução</button>
+    </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main-content">
+
+    <!-- Monitor de Sistema -->
+    <div class="system-monitor">
+        <div class="monitor-item">
+            <div class="monitor-icon">⚙️</div>
+            <div class="monitor-info">
+                <div class="monitor-label">CPU</div>
+                <div class="monitor-val" id="cpu-v">34.2%</div>
+                <div class="monitor-bar"><div class="monitor-bar-fill" style="width:34%"></div></div>
+            </div>
+        </div>
+        <div class="monitor-item">
+            <div class="monitor-icon">🎮</div>
+            <div class="monitor-info">
+                <div class="monitor-label">GPU</div>
+                <div class="monitor-val" id="gpu-v">78.5%</div>
+                <div class="monitor-bar"><div class="monitor-bar-fill" style="width:78%"></div></div>
+            </div>
+        </div>
+        <div class="monitor-item">
+            <div class="monitor-icon">💾</div>
+            <div class="monitor-info">
+                <div class="monitor-label">RAM</div>
+                <div class="monitor-val" id="ram-v">52.1%</div>
+                <div class="monitor-bar"><div class="monitor-bar-fill" style="width:52%"></div></div>
+            </div>
+        </div>
+        <div class="monitor-item">
+            <div class="monitor-icon">🔥</div>
+            <div class="monitor-info">
+                <div class="monitor-label">VRAM</div>
+                <div class="monitor-val" id="vram-v">61.8%</div>
+                <div class="monitor-bar"><div class="monitor-bar-fill" style="width:62%"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Logs -->
+    <div class="system-logs">
+        <div><span class="log-time">[14:32:07]</span><span class="log-sep">›</span> TRÍADE IA DETECTADA: deepseek-r1-distill-qwen-14b-q4_k_m.gguf</div>
+        <div><span class="log-time">[14:32:11]</span><span class="log-sep">›</span> Histórico carregado: BTC (720 candles)</div>
+        <div><span class="log-time">[14:32:15]</span><span class="log-sep">›</span> Iniciando BTC no modo LIVE.</div>
+        <div><span class="log-time">[14:32:18]</span><span class="log-sep">›</span> Instrução enviada para a IA: "Seja mais agressivo nas compras"</div>
+    </div>
+
+    <!-- Dashboard Header -->
+    <div class="dashboard-header">
+        <div class="dashboard-title">
+            <h2>Simulador Visual TGR-01</h2>
+            <div class="live-indicator">
+                <div class="live-dot"></div>
+                AO VIVO
+            </div>
+        </div>
+        <div class="header-controls">
+            <select class="elite-select" style="width:145px;">
+                <option>🔴 Modo LIVE</option>
+            </select>
+            <select class="elite-select" style="width:130px;">
+                <option>₿ BITCOIN</option>
+            </select>
+            <button class="start-btn">⏹ Parar Simulação</button>
+        </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="stats-cards">
+        <div class="card profit-positive">
+            <div class="card-header">
+                <h3>Patrimônio Total</h3>
+                <div class="card-icon">💰</div>
+            </div>
+            <div class="value" style="color: var(--success);">R$ 1.247,83</div>
+            <div class="card-sub">Valor total da carteira</div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3>Saldo em Caixa</h3>
+                <div class="card-icon">🏦</div>
+            </div>
+            <div class="value" style="color: var(--primary);">R$ 347,50</div>
+            <div class="card-sub">Disponível para operar</div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3>Meta de Lucro</h3>
+                <div class="card-icon">🎯</div>
+            </div>
+            <div class="value" style="color: var(--text-muted);">R$ 800,00</div>
+            <div class="card-sub">Objetivo da simulação</div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <h3>Preço BTC <span style="color:var(--success); font-size:0.55rem; font-weight:700;">● AO VIVO</span></h3>
+                <div class="card-icon" style="background:rgba(245,158,11,0.15);">📈</div>
+            </div>
+            <div class="value" style="color: var(--warning); font-size:1.2rem;">R$ 598.420,00</div>
+            <div class="card-sub">Atualizado às 14:32:18</div>
+        </div>
+    </div>
+
+    <!-- Config Panel -->
+    <div class="config-panel">
+        <div class="config-field">
+            <label class="config-label">Saldo Inicial (R$)</label>
+            <input type="number" value="100" class="config-input">
+        </div>
+        <div class="config-field">
+            <label class="config-label">Meta de Lucro (R$)</label>
+            <input type="number" value="800" class="config-input">
+        </div>
+        <div class="config-field">
+            <label class="config-label">Prazo (Passos)</label>
+            <input type="number" value="30" class="config-input">
+        </div>
+    </div>
+
+    <!-- AI Config -->
+    <div class="ai-config-panel">
+        <div class="ai-config-badge">
+            <div class="ai-badge-dot"></div>
+            <div class="ai-badge-label">Tríade IA</div>
+        </div>
+        <div class="ai-config-divider"></div>
+        <div class="ai-config-field">
+            <label class="ai-config-label">Histórico (Horas)</label>
+            <input type="number" value="48" class="ai-config-input">
+        </div>
+        <div class="ai-config-divider"></div>
+        <div class="ai-config-field">
+            <label class="ai-config-label">Previsão (Horas)</label>
+            <input type="number" value="2" class="ai-config-input">
+        </div>
+    </div>
+
+    <!-- Chart -->
+    <div class="chart-container">
+        <button class="chart-options-btn">⚙ Opções</button>
+        <div class="chart-inner">
+            <div class="chart-grid"></div>
+            <div class="chart-candles" id="candles"></div>
+            <div class="chart-label">
+                <span>Mar 01</span><span>Mar 08</span><span>Mar 15</span><span>Mar 22</span><span>Mar 29</span><span>Abr 01</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Grid -->
+    <div class="bottom-grid">
+        <div class="scroll-panel">
+            <h4>Decisões da IA</h4>
+            <div class="decision-item">
+                <div class="decision-row">
+                    <strong style="color:var(--text-bold)">BTC</strong>
+                    <span class="decision-tag tag-buy">COMPRAR</span>
+                </div>
+                <div class="decision-price">Preço: R$ 598.420,00</div>
+                <div class="decision-text">"RSI em 62, momentum de alta. Volume crescente nas últimas 4h..."</div>
+            </div>
+            <div class="decision-item">
+                <div class="decision-row">
+                    <strong style="color:var(--text-bold)">ETH</strong>
+                    <span class="decision-tag tag-sell">VENDER</span>
+                </div>
+                <div class="decision-price">Preço: R$ 18.240,00</div>
+                <div class="decision-text">"MACD cruzou abaixo da linha de sinal. Pressão vendedora..."</div>
+            </div>
+            <div class="decision-item">
+                <div class="decision-row">
+                    <strong style="color:var(--text-bold)">PETR4</strong>
+                    <span class="decision-tag tag-hold">MANTER</span>
+                </div>
+                <div class="decision-price">Preço: R$ 38,72</div>
+                <div class="decision-text">"Aguardando confirmação de breakout. Suporte em R$ 37,50..."</div>
+            </div>
+        </div>
+        <div class="scroll-panel">
+            <h4>Carteira Atual</h4>
+            <div class="asset-item">
+                <span class="asset-ticker">BTC</span>
+                <span class="asset-qty">0.00152300 un.</span>
+            </div>
+            <div class="asset-item">
+                <span class="asset-ticker">ETH</span>
+                <span class="asset-qty">0.04812000 un.</span>
+            </div>
+            <div class="asset-item">
+                <span class="asset-ticker">PETR4</span>
+                <span class="asset-qty">12.00 cotas</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Gera candles fake para o preview
+    const candlesEl = document.getElementById('candles');
+    const data = [
+        {o:55,h:72,l:50,c:68,up:true},{o:68,h:75,l:62,c:71,up:true},
+        {o:71,h:78,l:65,c:63,up:false},{o:63,h:70,l:58,c:69,up:true},
+        {o:69,h:80,l:66,c:77,up:true},{o:77,h:82,l:70,c:72,up:false},
+        {o:72,h:76,l:65,c:68,up:false},{o:68,h:74,l:60,c:73,up:true},
+        {o:73,h:85,l:70,c:82,up:true},{o:82,h:88,l:78,c:80,up:false},
+        {o:80,h:86,l:74,c:85,up:true},{o:85,h:92,l:82,c:90,up:true},
+        {o:90,h:95,l:84,c:87,up:false},{o:87,h:91,l:80,c:88,up:true},
+        {o:88,h:96,l:85,c:94,up:true},{o:94,h:98,l:88,c:91,up:false},
+        {o:91,h:95,l:82,c:93,up:true},{o:93,h:100,l:90,c:98,up:true},
+        {o:98,h:102,l:92,c:95,up:false},{o:95,h:99,l:88,c:97,up:true},
+        {o:97,h:105,l:94,c:103,up:true},{o:103,h:108,l:98,c:100,up:false},
+        {o:100,h:104,l:95,c:102,up:true},{o:102,h:110,l:99,c:108,up:true},
+        {o:108,h:112,l:104,c:106,up:false},{o:106,h:111,l:102,c:109,up:true},
+        {o:109,h:115,l:106,c:113,up:true},{o:113,h:118,l:108,c:116,up:true},
+        {o:116,h:120,l:112,c:114,up:false},{o:114,h:119,l:110,c:118,up:true},
+    ];
+    const maxH = Math.max(...data.map(d => d.h));
+    const minL = Math.min(...data.map(d => d.l));
+    const range = maxH - minL;
+    const scale = (v) => ((v - minL) / range) * 100;
+
+    data.forEach(d => {
+        const candle = document.createElement('div');
+        candle.className = 'candle ' + (d.up ? 'up' : 'down');
+        const bodyH = Math.max(2, Math.abs(scale(d.c) - scale(d.o)));
+        const bodyBottom = Math.min(scale(d.o), scale(d.c));
+        const wickTopH = scale(d.h) - Math.max(scale(d.o), scale(d.c));
+        const wickBotH = Math.min(scale(d.o), scale(d.c)) - scale(d.l);
+        candle.innerHTML = `
+            <div class="wick" style="height:${wickTopH}%; min-height:2px;"></div>
+            <div class="body" style="height:${bodyH}%; min-height:2px; background:currentColor;"></div>
+            <div class="wick" style="height:${wickBotH}%; min-height:2px;"></div>
+        `;
+        candlesEl.appendChild(candle);
+    });
+
+    // Anima os valores do monitor
+    function animateVal(id, target, suffix) {
+        const el = document.getElementById(id);
+        let current = 0;
+        const step = target / 30;
+        const interval = setInterval(() => {
+            current = Math.min(current + step, target);
+            el.textContent = current.toFixed(1) + suffix;
+            if (current >= target) clearInterval(interval);
+        }, 30);
+    }
+    setTimeout(() => {
+        animateVal('cpu-v', 34.2, '%');
+        animateVal('gpu-v', 78.5, '%');
+        animateVal('ram-v', 52.1, '%');
+        animateVal('vram-v', 61.8, '%');
+    }, 400);
+</script>
+</body>
+</html>
+

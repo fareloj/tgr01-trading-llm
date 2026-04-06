@@ -1,0 +1,23 @@
+Iniciando busca de modelos em: ['D:\\IA\\models\\trained_models', 'D:\\IA\\models\\GGUF', 'D:\\IA\\models\\TRIADE_ELITE']
+Pasta existe: D:\IA\models\trained_models
+ - Arquivo: deepseek-expert-merged-temp
+ - Arquivo: DeepSeek-R1-Distill-Llama-8B-Q4_K_M.gguf
+ - Arquivo: DeepSeek-R1-Elite-V2-Q8_0
+ - Arquivo: DeepSeek-R1-Elite-V2-Q8_0.gguf
+ - Arquivo: DeepSeek-R1-Elite-V2-Q8_0_gguf
+ - Arquivo: deepseek-trader-expert-lora
+ - Arquivo: deepseek-trader-lora
+ - Arquivo: deepseek-v1-expert
+ - Arquivo: deepseek-v2-expert-lora
+ - Arquivo: fingpt-aggressive-lora
+ - Arquivo: FinGPT-MT-Llama-3-8B-LoRA-Q8_0.gguf
+ - Arquivo: qwen-crypto-trader-lora
+Pasta existe: D:\IA\models\GGUF
+ - Arquivo: deepseek-r1-distill-qwen-14b-q5_k_m.gguf
+ - Arquivo: deepseek-r1-distill-qwen-32b-q4_k_m.gguf
+ - Arquivo: meta-llama-3-8b-instruct.Q4_K_M.gguf
+ - Arquivo: Qwen3-14B-Q8_0.gguf
+Pasta existe: D:\IA\models\TRIADE_ELITE
+ - Arquivo: DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf
+ - Arquivo: qwen3-14b-q4_k_m.gguf
+Modelos finais: ['DeepSeek-R1-Distill-Llama-8B-Q4_K_M.gguf', 'DeepSeek-R1-Elite-V2-Q8_0.gguf', 'FinGPT-MT-Llama-3-8B-LoRA-Q8_0.gguf', 'deepseek-r1-distill-qwen-14b-q5_k_m.gguf', 'deepseek-r1-distill-qwen-32b-q4_k_m.gguf', 'meta-llama-3-8b-instruct.Q4_K_M.gguf', 'Qwen3-14B-Q8_0.gguf', 'DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf', 'qwen3-14b-q4_k_m.gguf']

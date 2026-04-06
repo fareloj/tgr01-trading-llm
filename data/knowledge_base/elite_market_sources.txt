@@ -1,0 +1,44 @@
+🚀 FONTES DE ELITE, SMART MONEY E TÁTICAS DE MERCADO (GUIA TGR-01 V2)
+
+🏢 OS DONOS DO JOGO (INSTITUCIONAIS & BALEIAS)
+- MicroStrategy: O "Bitcoin Proxy" oficial de Wall Street. Michael Saylor não vende, ele apenas ACUMULA (HODL).
+- BlackRock (IBIT): O rei da liquidez institucional. Movimentações nos fluxos de entrada/saída (Inflows/Outflows) do ETF IBIT são o principal termômetro do "Big Money".
+- Fidelity (FBTC): Segundo maior ETF. Representa o capital de varejo de alta renda e previdência americana.
+- Jump Trading / Jane Street: Market makers algorítmicos. Eles proveem liquidez mas também executam "Stop Hunts" agressivos.
+- Binance / Coinbase: As "Casas de Câmbio". Monitorar o fluxo de BTC saindo das exchanges (Exchange Outflow) é um sinal ALTISTA (menos oferta para venda).
+
+📊 SMART MONEY CONCEPTS (SMC) - A LINGUAGEM DAS BALEIAS
+- LIQUIDITY SWEEP (VARREDURA DE LIQUIDEZ): Quando o preço rompe um suporte importante apenas para "limpar" os stops de varejo e reverter imediatamente. O TGR-01 deve identificar isso como sinal de COMPRA.
+- FAIR VALUE GAP (FVG): Desequilíbrio entre compradores e vendedores que deixa um "vácuo" no gráfico. O preço quase sempre volta para preencher esses vácuos (Imbalance).
+- ORDER BLOCKS: Zonas onde grandes ordens institucionais foram executadas. São os novos suportes/resistências de elite.
+- CHOCH (CHANGE OF CHARACTER): A primeira sinalização de que a tendência mudou de direção no gráfico micro (ex: 5min).
+- STOP HUNTING: Manipulação deliberada para atingir o nível de Stop Loss de milhares de traders, gerando a liquidez necessária para a Baleia entrar em uma posição massiva sem mover muito o preço.
+
+🌐 FONTES DE DADOS ON-CHAIN (INDICADORES DE ELITE)
+- Whale Alert: Rastreador de transferências >US$ 100M. Alerta de "BTC moved from unknown wallet to Binance" é um sinal de possível venda (Baixista).
+- Glassnode (MVRV Z-Score): Mede se o BTC está subvalorizado ou sobrevalorizado em relação ao seu "valor justo" on-chain.
+- Coinglass (Liquidation Map): Mostra onde estão as maiores concentrações de dinheiro de traders alavancados. O preço é atraído por essas zonas como um ímã (Liquidez).
+- Funding Rates: Se as taxas de financiamento estão muito altas e positivas, o mercado está "over-leveraged" em long, indicando correção iminente.
+
+🧠 GLOSSÁRIO DE ELITE (DOMÍNIO TÉCNICO)
+- WHALE (BALEIA): Carteiras com >1.000 BTC.
+- SHARK (TUBARÃO): Carteiras entre 100 e 1.000 BTC.
+- EXIT LIQUIDITY (LIQUIDEZ DE SAÍDA): Quando o varejo (Dumb Money) compra no topo por FOMO, servindo de liquidez para a Baleia vender suas posições.
+- FRONT-RUNNING: Antecipar-se a uma grande ordem conhecida.
+- WASH TRADING: Operações de compra e venda simultâneas para inflar volume artificialmente.
+- DIAMOND HANDS: Resiliência psicológica contra volatilidade.
+- PAPER HANDS: Capitulação emocional rápida.
+- NAKED SHORT: Venda a descoberto sem ter o ativo (perigoso e manipulador).
+
+💡 ESTRATÉGIA DE EXECUÇÃO "ULTRA ELITE"
+1. "O PREÇO SEGUE A LIQUIDEZ": Nunca opere no meio do caminho. Espere o preço buscar uma zona de liquidação de varejo.
+2. WHALE TRACKING: Se o Whale Alert disparar grandes entradas em exchanges, prepare o STOP ou saia da posição.
+3. VOLUME PROFILE: Identifique o POC (Point of Control) onde o maior volume institucional foi negociado.
+4. CORRELAÇÃO DXY: Se o Dólar (DXY) sobe, o BTC sofre. Se o DXY cai, o BTC voa.
+5. REGRA DO DANIEL: "A Baleia não quer te ajudar, ela quer o seu stop. Seja a sombra da Baleia, não a presa."
+
+🛡️ MONITORAMENTO DE BALEIAS (WHALE TRACKER)
+- Transações de saída de exchange -> ACUMULAÇÃO (Bullish).
+- Transações de entrada em exchange -> DISTRIBUIÇÃO/VENDA (Bearish).
+- Movimentação de carteiras da "Era Satoshi" -> PÂNICO/INCERTEZA (Extreme Bearish).
+- Inflow de Stablecoins (USDT/USDC) em exchanges -> PODER DE COMPRA (Bullish).

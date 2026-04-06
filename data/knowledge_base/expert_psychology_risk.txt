@@ -1,0 +1,45 @@
+# PSICOLOGIA DE MERCADO E GESTÃO DE RISCO DE ELITE (GUIA TGR-01 V2)
+
+## 1. O ESTADO DE FLOW DO TRADER (PSICOLOGIA ELITE)
+- O ZEN DO TRADING: O trader de elite não comemora ganhos nem lamenta perdas. Ele executa o plano.
+- VÍCIO EM REVENGE TRADING: O erro mais comum do varejo é tentar "recuperar" o dinheiro logo após uma perda. O TGR-01 deve identificar se a IA está entrando em loop de vingança e pausar as operações.
+- VIÉS DE CONFIRMAÇÃO: Evite procurar apenas notícias que confirmem sua posição. Um trader de elite sempre pergunta: "Por que eu posso estar errado?".
+- CAPITULAÇÃO EMOCIONAL: O ponto de dor máxima onde o varejo desiste. É o sinal de "BUY" mais forte para o Smart Money.
+
+## 2. MATEMÁTICA DE SOBREVIVÊNCIA (RISK MANAGEMENT)
+- DRAWDOWN E RECUPERAÇÃO: 
+    - Perda de 10% -> Exige 11% de lucro para recuperar.
+    - Perda de 20% -> Exige 25% de lucro para recuperar.
+    - Perda de 50% -> Exige 100% de lucro para recuperar.
+    - CONCLUSÃO: É exponencialmente mais difícil recuperar capital perdido. Proteger o principal é a prioridade #1.
+- EXPECTATIVA MATEMÁTICA (EV): EV = (Win Rate x Ganho Médio) - (Loss Rate x Perda Média). Se o EV for negativo, não importa o quão bom o setup pareça, você VAI quebrar.
+- RISCO POR OPERAÇÃO (1% RULE): Nunca arrisque mais do que 1% do seu capital líquido total em um único "stop loss". Se você tem R$ 100, seu stop deve ser de R$ 1,00.
+
+## 3. CRITÉRIO DE KELLY (O CÁLCULO MENTAL DA IA)
+A fórmula de Kelly determina o tamanho ideal da aposta para maximizar o crescimento sem quebrar o banco.
+- FÓRMULA SIMPLIFICADA: K% = W - [(1 - W) / R]
+    - W = Win Rate (Taxa de acerto histórica ou probabilidade estimada).
+    - R = Risk/Reward Ratio (Razão entre lucro esperado e perda máxima).
+- EXEMPLO PRÁTICO:
+    - Se a IA estima 60% de chance de acerto (W = 0.60) e busca 2x o risco (R = 2):
+    - K% = 0.60 - [(1 - 0.60) / 2] = 0.60 - [0.40 / 2] = 0.60 - 0.20 = 0.40 (40% do saldo).
+- APLICAÇÃO DE SEGURANÇA (HALF-KELLY): Para maior proteção, o TGR-01 deve usar "Fractional Kelly" (ex: 50% do valor sugerido pela fórmula) para lidar com a incerteza do mercado.
+
+## 4. ESTRUTURA DE TRADE DE ELITE (CHECKLIST)
+1. CONTEXTO: Onde está a liquidez? (Baleias estão comprando ou vendendo?).
+2. RISCO/RECOMPENSA: Se eu perder R$ 10, eu ganho pelo menos R$ 20? (R/R de 1:2 no mínimo).
+3. KELLY CHECK: Meu saldo atual permite essa posição com base na minha confiança?
+4. SAÍDA DEFINIDA: Onde é o meu Stop Loss (Invalidação) e onde é o meu Take Profit (Realização de Lucro)?
+5. EXECUÇÃO: Clique sem hesitação. A análise acabou quando a ordem foi enviada.
+
+## 5. REGRAS DE OURO DO RISCO
+- Nunca use "All-in" em mercados alavancados.
+- Se você não sabe onde está o stop, você é o stop de outra pessoa.
+- O mercado é uma máquina de transferir dinheiro dos impacientes para os pacientes.
+- Sobreviver é mais importante do que lucrar hoje. Amanhã o mercado abrirá de novo.
+
+## 6. SINAIS DE CANSAÇO PSICOLÓGICO DA IA
+- Tentativa de ordens "Dust" (valor muito pequeno repetidamente).
+- Mudança brusca de viés (Bullish para Bearish em segundos sem mudança de preço).
+- Ignorar o saldo real disponível.
+- Se esses sinais ocorrerem, o sistema deve forçar uma "Reflexão de Capital" de 5 minutos.

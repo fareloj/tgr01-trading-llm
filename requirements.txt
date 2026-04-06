@@ -1,0 +1,33 @@
+# Core LLM and Fine-tuning
+transformers
+peft
+bitsandbytes
+accelerate
+torch
+datasets
+llama-cpp-python
+
+# RAG and Knowledge Base
+langchain
+langchain-community
+langchain-huggingface
+sentence-transformers
+faiss-cpu
+pypdf
+beautifulsoup4
+
+# Financial Data and Analysis
+yfinance
+pandas
+numpy
+scipy
+ta
+
+# System and Performance
+python-dotenv
+tqdm
+loguru
+
+# API and Web (Optional)
+fastapi
+uvicorn

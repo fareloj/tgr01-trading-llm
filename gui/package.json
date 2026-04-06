@@ -1,0 +1,20 @@
+{
+  "name": "tgr-01-investment-platform",
+  "version": "1.0.0",
+  "description": "Interface para o Agente de Trading TGR-01",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "keywords": [],
+  "author": "TGR-01 Team",
+  "license": "MIT",
+  "devDependencies": {
+    "chart.js": "^4.5.1",
+    "electron": "^31.7.7",
+    "python-shell": "^5.0.0"
+  },
+  "dependencies": {
+    "fs-extra": "^11.3.4"
+  }
+}

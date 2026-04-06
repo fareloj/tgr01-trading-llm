@@ -1,0 +1,36 @@
+# TÁTICAS DE ELITE: SMART MONEY CONCEPTS (SMC), WYCKOFF E ICT (V1)
+
+## 1. SMART MONEY CONCEPTS (SMC) - A LINGUAGEM DAS INSTITUIÇÕES
+O SMC foca em como os grandes players (bancos e fundos) manipulam o preço para obter liquidez.
+- **Break of Structure (BoS):** Confirmação de que a tendência atual continua. Ocorre quando o preço rompe e fecha acima/abaixo de um topo/fundo anterior.
+- **Change of Character (CHoCH):** A primeira sinalização de reversão de tendência. Ocorre quando o preço rompe o último "fundo que fez o topo" (em tendência de alta) ou o último "topo que fez o fundo" (em tendência de baixa).
+- **Order Blocks (OB):** Zonas onde instituições deixaram ordens pendentes. Geralmente é a última vela contrária antes de um movimento forte de expansão.
+- **Fair Value Gaps (FVG):** Desequilíbrios no preço onde o mercado se moveu tão rápido que deixou ordens não preenchidas. O preço tende a voltar para "preencher" (rebalancear) essas zonas.
+- **Liquidity Sweeps (Grabs):** O movimento clássico de "limpeza de stops". O preço rompe um nível óbvio (suporte/resistência) apenas para pegar os stops do varejo e reverter imediatamente.
+
+## 2. TEORIA DE WYCKOFF - O CICLO DOS GRANDES PLAYERS
+Richard Wyckoff descreveu como o "Homem Composto" (as baleias) acumula e distribui ativos.
+- **Fase de Acumulação:** Onde as baleias compram silenciosamente enquanto o varejo está em pânico.
+    - **Spring:** O "pulo do gato". Um rompimento falso para baixo do suporte da acumulação para tirar os últimos mãos-fracas antes da alta real.
+- **Fase de Markup:** A tendência de alta acelerada.
+- **Fase de Distribuição:** Onde as baleias vendem para o varejo que está em FOMO.
+    - **UTAD (Upthrust After Distribution):** O equivalente ao Spring, mas no topo. Um rompimento falso para cima para atrair compradores antes da queda massiva.
+- **Fase de Markdown:** A tendência de baixa acelerada.
+
+## 3. CONCEITOS ICT (INNER CIRCLE TRADER)
+Complementa o SMC com foco em tempo e preço.
+- **Liquidez de Compra (Buy-side) e Venda (Sell-side):** Áreas acima de topos e abaixo de fundos onde se concentram os stops. O mercado é atraído por essas zonas como um ímã.
+- **Breaker Blocks:** Um Order Block que foi rompido e agora atua como suporte/resistência invertido (mitigação).
+- **Inducement (Induzimento):** Movimentos curtos que induzem o varejo a entrar na direção errada antes do movimento institucional real.
+
+## 4. ESTRATÉGIA TGR-01: APLICAÇÃO PRÁTICA
+1. **Identificar a Estrutura:** Estamos em BoS (tendência) ou CHoCH (reversão)?
+2. **Localizar a Liquidez:** Onde estão os stops do varejo? (Equal Highs/Lows).
+3. **Esperar o Sweep:** Não entre antes do "Stop Hunt". Deixe as baleias limparem o mercado primeiro.
+4. **Entrada em FVG/OB:** Busque a entrada no rebalanceamento do preço após o CHoCH confirmado com volume (Displacement).
+5. **Gerenciamento Kelly:** Ajuste a mão com base na clareza do setup. Se houver confluência de SMC + Wyckoff, a confiança é ALTA.
+
+## 5. REGRAS DE OURO DO TRADER DE ELITE
+- "O mercado não se move por notícias, ele se move por liquidez. As notícias são apenas a desculpa para as baleias buscarem essa liquidez."
+- "Se você não vê onde está a liquidez, você é a liquidez."
+- "O varejo opera padrões; a elite opera a falha dos padrões do varejo."

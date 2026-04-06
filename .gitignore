@@ -1,0 +1,48 @@
+# Ambiente Python
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+pip-wheel-metadata/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.coverage*
+htmlcov/
+coverage.xml
+.tox/
+
+# Variáveis e segredos (nunca commitar)
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Logs
+logs/
+*.log
+
+# Modelos locais (arquivos grandes)
+*.gguf
+
+# Checkpoints de treino (GitHub: máx. 100 MB por arquivo)
+outputs/checkpoint-*/
+
+# Clone local aninhado (evita erro ao dar git add)
+tgr01-trading-llm/
+
+# GUI (Node)
+gui/node_modules/
+
+# IDEs e arquivos do sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
