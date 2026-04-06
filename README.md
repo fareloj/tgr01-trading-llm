@@ -6,19 +6,22 @@ Projeto de **análise e orquestração com LLMs** integrado a dados de mercado, 
 
 - `src/` — núcleo Python (orquestrador, broker MB, carregamento de modelos, servidor HTTP).
 - `gui/` — interface e ponte (Electron/Python); dependências Node ficam em `gui/node_modules/` (não versionadas).
-- `.env.example` — modelo de variáveis de ambiente **sem segredos**; copie para `.env` e preencha na sua máquina.
-- `docs-main/` — documentação de referência (incluindo LM Studio CLI).
-- [CONTRIBUTING.md](CONTRIBUTING.md) — como contribuir, padrão de commits e checklist antes do push.
+- `requirements/` — `requirements.txt`, `requirements.runtime.txt`, `requirements-dev.txt`.
+- `scripts/` — atalhos Windows (`.bat`), PowerShell e scripts Python experimentais em `scripts/dev/`.
+- `docs/` — notas de projeto, referência API MB, OpenAPI e arquivo; índice em [docs/README.md](docs/README.md).
+- `docs-main/` — documentação de referência do LM Studio (espelho local).
+- `.env.example` — modelo de variáveis **sem segredos**; copie para `.env` na raiz.
+- [CONTRIBUTING.md](CONTRIBUTING.md) — como contribuir, commits e checklist antes do push.
 
 ## Pré-requisitos
 
 - **Python 3.10+** (recomendado verificar com `python --version`).
 - Opcional: **LM Studio** com servidor local, ou caminhos para arquivos **`.gguf`** (não entram no Git — veja `.gitignore`).
-- Para desenvolvimento com testes/ferramentas extras: ver `requirements-dev.txt`.
+- Para desenvolvimento com testes/ferramentas extras: ver `requirements/requirements-dev.txt`.
 
 ## Como rodar (visão geral)
 
-Na **raiz do repositório** (pasta onde estão `src/` e `requirements.txt`):
+Na **raiz do repositório** (pasta onde estão `src/` e `requirements/`):
 
 1. Criar e ativar um ambiente virtual:
 
@@ -33,10 +36,10 @@ Na **raiz do repositório** (pasta onde estão `src/` e `requirements.txt`):
 2. Instalar dependências:
 
    ```bash
-   pip install -r requirements.txt
+   pip install -r requirements/requirements.txt
    ```
 
-   Instalação mínima para servidor + MB: você pode preferir `pip install -r requirements.runtime.txt` se quiser menos pacotes de ML/RAG.
+   Instalação mínima para servidor + MB: `pip install -r requirements/requirements.runtime.txt` (menos pacotes de ML/RAG).
 
 3. Configurar variáveis:
 

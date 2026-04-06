@@ -1,9 +1,11 @@
 @echo off
 TITLE TGR-01 IA Platform Launcher
 COLOR 0B
+set "ROOT=%~dp0..\.."
+cd /d "%ROOT%"
 
 echo ==========================================
-echo    🚀 TGR-01 IA INVESTMENT PLATFORM 🚀
+echo    TGR-01 IA INVESTMENT PLATFORM
 echo ==========================================
 echo.
 echo [1] Abrir Interface Visual ELITE (Electron + GGUF)
@@ -26,7 +28,7 @@ if "%choice%"=="6" goto exit
 :electron
 echo.
 echo [INFO] Iniciando Interface Visual ELITE...
-cd /d %~dp0gui
+cd /d "%ROOT%\gui"
 npm start
 pause
 goto end
@@ -34,32 +36,32 @@ goto end
 :webapp
 echo.
 echo [INFO] Iniciando Streamlit Interface...
-set PYTHONPATH=d:\IA
-C:\Users\danie\AppData\Local\Programs\Python\Python311\python.exe -m streamlit run d:\IA\app.py
+set PYTHONPATH=%ROOT%
+python -m streamlit run "%ROOT%\scripts\dev\app.py"
 pause
 goto end
 
 :fingpt
 echo.
 echo [INFO] Iniciando Simulacao FinGPT...
-set PYTHONPATH=d:\IA
-C:\Users\danie\AppData\Local\Programs\Python\Python311\python.exe src/utils/trading_simulation.py fingpt
+set PYTHONPATH=%ROOT%
+python -m src.utils.trading_simulation fingpt
 pause
 goto end
 
 :deepseek8b
 echo.
 echo [INFO] Iniciando Simulacao DeepSeek 8B...
-set PYTHONPATH=d:\IA
-C:\Users\danie\AppData\Local\Programs\Python\Python311\python.exe src/utils/trading_simulation.py llama8b
+set PYTHONPATH=%ROOT%
+python -m src.utils.trading_simulation llama8b
 pause
 goto end
 
 :deepseek32b
 echo.
 echo [INFO] Iniciando Simulacao DeepSeek 32B...
-set PYTHONPATH=d:\IA
-C:\Users\danie\AppData\Local\Programs\Python\Python311\python.exe src/utils/trading_simulation.py deepseek32b
+set PYTHONPATH=%ROOT%
+python -m src.utils.trading_simulation deepseek32b
 pause
 goto end
 

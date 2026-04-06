@@ -48,9 +48,9 @@ Aplicar melhorias acordadas nos relatórios **sem alterar** o fluxo padrão da G
 - **Aviso** se houver **menos de 50 barras** (janelas longas podem ficar NaN).
 - Bloco principal de cálculo envolvido em **`try/except`**: falha em `ta` não derruba o processo inteiro; devolve o DataFrame no estado alcançado.
 
-### 7. Dependências de desenvolvimento — `requirements-dev.txt` (novo)
+### 7. Dependências de desenvolvimento — `requirements/requirements-dev.txt` (novo)
 
-- Inclui `httpx` (TestClient / Starlette) e `pytest`, com `-r requirements.runtime.txt` como base sugerida para ambiente “app”.
+- Inclui `httpx` (TestClient / Starlette) e `pytest`, com `-r requirements/requirements.runtime.txt` como base sugerida para ambiente “app”.
 
 ---
 
@@ -63,7 +63,7 @@ Aplicar melhorias acordadas nos relatórios **sem alterar** o fluxo padrão da G
 | Electron `contextIsolation` / DevTools | Frontend; escopo grande e risco de regressão na GUI. |
 | Scraping de notícias robusto / RSS | Fora do conjunto mínimo desta rodada. |
 | `init_env()` único | Refatoração transversal; risco em scripts e imports. |
-| Unificar `requirements.txt` vs `requirements.runtime.txt` | Apenas documentado via `requirements-dev.txt`; unificação total pode afetar treino vs runtime. |
+| Unificar `requirements/requirements.txt` vs `requirements/requirements.runtime.txt` | Apenas documentado via `requirements/requirements-dev.txt`; unificação total pode afetar treino vs runtime. |
 | `_mb_private_post` na bridge | Apenas placeholder; execução real já vai por `MBBroker` / `live_execute`. |
 
 ---
@@ -72,7 +72,7 @@ Aplicar melhorias acordadas nos relatórios **sem alterar** o fluxo padrão da G
 
 ```text
 .venv\Scripts\python -m compileall src gui\bridge.py
-.venv\Scripts\pip install -r requirements-dev.txt
+pip install -r requirements/requirements-dev.txt
 .venv\Scripts\python -m pytest src\tests\test_decision_parser.py -q
 ```
 

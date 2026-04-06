@@ -2,7 +2,7 @@
 
 Este documento resume o que foi **verificado em runtime** no projeto TGR-01 (`src/server/llm_server.py`, `src/utils/config.py`, `src/tgr01/model_registry.py`, `src/tgr01/live_execute.py`, `src/trading/broker.py`, `src/tgr01/decision_parser.py`). **Não foram exercitados** `POST /step`, merge de modelos, `test32b` ou qualquer orquestração LLM.
 
-**Ambiente da verificação:** Windows, venv em `d:\A-PROJETOS!\IA\.venv`, execução com `TestClient` (Starlette/FastAPI) após instalar `httpx` (não constava no `requirements.txt` / `requirements.runtime.txt`).
+**Ambiente da verificação:** Windows, venv em `d:\A-PROJETOS!\IA\.venv`, execução com `TestClient` (Starlette/FastAPI) após instalar `httpx` (não constava no `requirements/requirements.txt` / `requirements/requirements.runtime.txt`).
 
 ---
 
@@ -63,8 +63,8 @@ Smoke manual com preço fixo: `buy` com `value_brl` e `sell` com `qty` retornara
 
 ## 7. Dependências e ferramentas
 
-- **`httpx`:** necessário para `fastapi.testclient.TestClient` / Starlette; **não listado** em `requirements.txt` nem `requirements.runtime.txt`. Vale adicionar como dependência de desenvolvimento ou documentar.
-- **`pytest`:** ausente em alguns venvs; para CI/local, incluir em `requirements-dev.txt` ou equivalente.
+- **`httpx`:** necessário para `fastapi.testclient.TestClient` / Starlette; **não listado** em `requirements/requirements.txt` nem `requirements/requirements.runtime.txt`. Vale adicionar como dependência de desenvolvimento ou documentar.
+- **`pytest`:** ausente em alguns venvs; para CI/local, incluir em `requirements/requirements-dev.txt` ou equivalente.
 
 ---
 

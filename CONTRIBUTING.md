@@ -19,6 +19,12 @@
 
 Regra: novas chamadas autenticadas ao MB devem reutilizar `get_oauth_client_from_env()` e `MBBroker`, não duplicar `requests` com credenciais espalhadas.
 
+## Layout útil
+
+- Dependências Python: pasta [`requirements/`](requirements/).
+- Scripts e `.bat`: pasta [`scripts/`](scripts/) (ver [`scripts/README.md`](scripts/README.md)).
+- Documentação interna e OpenAPI: [`docs/`](docs/).
+
 ## LM Studio (`docs-main`)
 
 Documentação de referência no repositório: pasta [`docs-main/docs-main`](docs-main/docs-main) (espelho da árvore de docs do LM Studio).

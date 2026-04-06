@@ -10,7 +10,7 @@ echo [INFO] Iniciando Interface Electron...
 echo Dica: Certifique-se de que o Merge terminou antes de usar o GGUF.
 echo.
 
-cd /d %~dp0gui
+cd /d "%~dp0..\..\gui"
 npm start
 
 if %ERRORLEVEL% NEQ 0 (

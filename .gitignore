@@ -38,6 +38,12 @@ outputs/checkpoint-*/
 # Clone local aninhado (evita erro ao dar git add)
 tgr01-trading-llm/
 
+# Caches locais (gerados em runtime / treino)
+hf_cache/
+triton_cache/
+unsloth_cache/
+.cursor/
+
 # GUI (Node)
 gui/node_modules/
 

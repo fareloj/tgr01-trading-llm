@@ -182,11 +182,11 @@ Documento gerado por revisão estática do código do projeto (excluindo `node_m
 
 ---
 
-### 18. Divergência entre `requirements.txt` e `requirements.runtime.txt`
+### 18. Divergência entre `requirements/requirements.txt` e `requirements/requirements.runtime.txt`
 
 **Onde:** raiz do projeto.
 
-**Por quê:** Quem instala só `requirements.txt` pode não ter `requests`, `psutil`, `gputil`, etc., que a bridge e o broker precisam.
+**Por quê:** Quem instala só `requirements/requirements.txt` pode não ter `requests`, `psutil`, `gputil`, etc., que a bridge e o broker precisam.
 
 **Melhoria:** Documentar qual arquivo usar para “app + GUI” vs “treino” ou unificar com extras opcionais.
 
